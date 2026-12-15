@@ -2,3 +2,8 @@ node_modules
 dist
 .env
 .reference/
+
+# v2 local tooling output
+v2/.taste-skill/
+v2/shots/
+v2/.impeccable/
