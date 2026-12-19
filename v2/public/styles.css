@@ -317,3 +317,4 @@ a:focus-visible,button:focus-visible{outline:2px solid #7EE8FA;outline-offset:3p
 .pcpause{margin:14px 0 0;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#e8f0fc;font:600 13px Montserrat,sans-serif;cursor:pointer;transition:background .3s}
 .pcpause:hover{background:rgba(255,255,255,.1)}
 @media (max-width:900px){.navlinks{display:none}}
+.place .st:empty{display:none}

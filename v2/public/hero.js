@@ -16,7 +16,7 @@
   const N = places.length, svg = $('#trail'), dock = $('#dock');
   places.forEach(p => {
     const el = document.createElement('div'); el.className = 'place';
-    el.innerHTML = `<div class="hd"><span class="nm">${p.i}${p.n}</span><span class="st">Waiting</span></div>
+    el.innerHTML = `<div class="hd"><span class="nm">${p.i}${p.n}</span><span class="st"></span></div>
       <div class="ask">ASKS FOR ${p.asks.length} DETAILS</div>
       <div class="slots">${p.asks.map(a=>`<span class="slot">${a}</span>`).join('')}</div><span class="bar"></span>`;
     stage.appendChild(el); p.el = el; p.st = el.querySelector('.st'); p.slots = [...el.querySelectorAll('.slot')];
@@ -59,7 +59,7 @@
     card.style.setProperty('--ang', `${p*900 + I*120}deg`);
 
     // ring: during each step the first 28% rotates the next place to the front
-    const ring = (s <= 0 || k === 0) ? 0 : (done ? N-1 : k - 1 + ease(clamp(u/.28)));
+    const m = Math.min(N-1, Math.floor(s + .2)), ring = (s <= 0 || m === 0) ? 0 : (done ? N-1 : m - 1 + ease(clamp((s - m + .2) / .28)));   // next place starts turning 20% before the step ends: no still moment
     const Rx = mob ? W*.40 : Math.min(W*.34, 500), baseY = lerp(H*1.08, H*(mob ? .64 : .63), q);
     places.forEach((pl,i) => {
       let d = i - ring; const th = d * (Math.PI*2/N);
@@ -76,12 +76,12 @@
     card.querySelectorAll('.fd').forEach(f => f.classList.remove('lit'));
     let cap = '';
     places.forEach((pl,i) => {
-      const finished = done || i < k || (i === k && u > .84 && s > 0);
-      const flying = live && i === k && u > .3 && u <= .84;
-      const t = clamp((u - .3) / .5);
+      const finished = done || i < k || (i === k && u > .78 && s > 0);
+      const flying = live && i === k && u > .02 && u <= .78;
+      const t = clamp((u - .02) / .6);
       pl.el.classList.toggle('ok', finished);
       pl.el.classList.toggle('req', !finished && live && i === k);
-      const label = finished ? '✓ Checked in' : (live && i === k ? 'Requesting' : 'Waiting');
+      const label = finished ? '✓ Checked in' : (live && i === k ? 'Requesting' : '');
       if (pl.st.textContent !== label) pl.st.textContent = label;
       pl.asks.forEach((a,j) => {
         const tj = flying ? ease(clamp((t - j*.16) / .52)) : 0;
@@ -100,7 +100,7 @@
       });
       pl.dk.classList.toggle('on', live && i === k);
       pl.dk.classList.toggle('done', finished);
-      pl.dk.style.setProperty('--p', finished ? 1 : (live && i === k ? clamp(u/.84) : 0));
+      pl.dk.style.setProperty('--p', finished ? 1 : (live && i === k ? clamp(u/.78) : 0));
       if (live && i === k){
         const rest = ['Name','Photo ID','Phone'].filter(x => !pl.asks.includes(x)).concat('home address');
         cap = `<b>${pl.n}</b> asks for ${list(pl.asks)}. ${list(rest).replace(/^./, c => c.toUpperCase())} stay${rest.length>1?'':'s'} with you.`;
