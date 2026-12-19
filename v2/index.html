@@ -1,1165 +1,186 @@
-<!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="tonal" data-motion>
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ChqIn: reusable arrival and check-in for hotels, airports and campuses</title>
-<meta name="description" content="People verify once and arrive at any place on ChqIn. Each place sets its rules and sees only the details a visitor approves.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="ChqIn: reusable arrival and check-in for hotels, airports and campuses">
-<meta property="og:description" content="People verify once and arrive at any place on ChqIn.">
-<meta property="og:image" content="/share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0b0d0c">
-<!-- <link rel="canonical" href="https://[client domain]/"> : add once the domain is confirmed -->
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChqIn — Simplifying arrival</title>
+<meta name="description" content="ChqIn is a reusable arrival mechanism. Verify once and arrive anywhere — each place gets only the details it asks for.">
+<meta name="theme-color" content="#06172B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=DM+Mono:wght@400;500&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/system.css">
-<link rel="stylesheet" href="/assets/ui/cards.css">
-<link rel="stylesheet" href="/assets/motion/motion.css">
-<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="/assets/layout/layout.css">
-<link rel="stylesheet" href="/assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #0b0d0c; --p-surface: #141816; --p-ink: #edf1ee; --p-muted: #858986;
-  --p-accent: #ff9933; --p-accent-ink: #0b0d0c; --p-action: #ff9933; --p-action-ink: #0b0d0c;
-  --saffron: #ff9933; --india-white: #f5f4ef; --india-green: #138808; --green-ink: #4cc764;
-  --p-inv-bg: #edf1ee; --p-inv-surface: #dbdfdc; --p-inv-ink: #0b0d0c; --p-inv-muted: #565957;
-  --p-inv-accent: #0b0d0c; --p-inv-accent-ink: #edf1ee; --p-inv-action: #0b0d0c; --p-inv-action-ink: #edf1ee;
-  --font-display: "Hanken Grotesk", system-ui, sans-serif;
-  --font-text: "Hanken Grotesk", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.038em;
-}
-</style>
-<link rel="stylesheet" href="/assets/ui/base.css">
-<link rel="stylesheet" href="/assets/ui/window/fragment.css">
-<link rel="stylesheet" href="/assets/ui/toggles/fragment.css">
-<link rel="stylesheet" href="/assets/ui/notify/fragment.css">
-<link rel="stylesheet" href="/assets/ui/checklist/fragment.css">
-<link rel="stylesheet" href="/assets/ui/integrations/fragment.css">
-<link rel="stylesheet" href="/assets/diagrams/diagram.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="/assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="/assets/moments/moments.js">
-<link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/letters-assemble/moment.js">
-<style>
-  /* India's tricolour: a 3px strip on the header, saffron for emphasis, green for verified */
-  .nav::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; z-index: 1;
-    background: linear-gradient(90deg, var(--saffron) 0 33.33%, var(--india-white) 0 66.66%, var(--india-green) 0); }
-  .saffron { color: var(--saffron); }
-  .bharat {
-    display: inline-block;
-    background-image:
-      linear-gradient(112deg, transparent 0%, rgb(255 255 255 / .36) 14%, rgb(0 0 0 / .24) 28%, transparent 42%, transparent 50%, rgb(255 255 255 / .36) 64%, rgb(0 0 0 / .24) 78%, transparent 92%, transparent 100%),
-      linear-gradient(104deg, #ff9933 0%, #ffb463 22%, #fff6ea 45%, #fff6ea 55%, #4cd478 78%, #169c42 100%);
-    background-size: 200% 100%, 140% 220%;
-    background-position: 0% 50%, 0% 20%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: bharat-wave 3.4s linear infinite;
-  }
-  .bharat:has(.mo-c) { background: none; color: inherit; animation: none; }
-  .bharat .mo-i {
-    background-image:
-      linear-gradient(112deg, transparent 0%, rgb(255 255 255 / .36) 14%, rgb(0 0 0 / .24) 28%, transparent 42%, transparent 50%, rgb(255 255 255 / .36) 64%, rgb(0 0 0 / .24) 78%, transparent 92%, transparent 100%),
-      linear-gradient(104deg, #ff9933 0%, #ffb463 22%, #fff6ea 45%, #fff6ea 55%, #4cd478 78%, #169c42 100%);
-    background-size: 1200% 100%, 600% 220%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: bharat-char-wave 3.4s linear infinite;
-  }
-  /* the gradient only paints inside the box: pad it so no glyph edge falls outside and gets cut */
-  .bharat .mo-i { padding: .12em .08em; margin: -.12em -.08em; }
-  .bharat { padding: .12em .08em; margin: -.12em -.08em; }
-  .bharat .mo-c:nth-child(1) { --p: 0; }
-  .bharat .mo-c:nth-child(2) { --p: 1; }
-  .bharat .mo-c:nth-child(3) { --p: 2; }
-  .bharat .mo-c:nth-child(4) { --p: 3; }
-  .bharat .mo-c:nth-child(5) { --p: 4; }
-  .bharat .mo-c:nth-child(6) { --p: 5; }
-  @keyframes bharat-wave {
-    0%   { background-position: 0% 50%, 0% 18%; }
-    50%  { background-position: 50% 50%, 100% 82%; }
-    100% { background-position: 100% 50%, 0% 18%; }
-  }
-  @keyframes bharat-char-wave {
-    0%   { background-position: calc(var(--p, 0) * 9.0909% + 54.5454%) 50%, calc(var(--p, 0) * 20%) 18%; }
-    50%  { background-position: calc(var(--p, 0) * 9.0909% + 27.2727%) 50%, calc(var(--p, 0) * 20%) 82%; }
-    100% { background-position: calc(var(--p, 0) * 9.0909%) 50%, calc(var(--p, 0) * 20%) 18%; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bharat, .bharat .mo-i { animation: none; }
-  }
-  #places .places-list { counter-reset: place; }
-  #places .places-list li { counter-increment: place; display: flex; gap: 14px; align-items: baseline; }
-  #places .places-list li::before { content: counter(place, decimal-leading-zero); font: 400 12px/1 var(--font-mono); color: var(--saffron); }
-
-  /* the logo: ChqIn portal icon + Outfit ChqIn™ wordmark */
-  .nav__logo { gap: 10px; }
-  .nav__logo img { height: 28px; width: 28px; border-radius: 7px; display: block; flex: none; }
-  .footer__brand img { height: 34px; width: 34px; border-radius: 9px; display: block; flex: none; }
-  .brand-word {
-    font-family: "Outfit", var(--font-display); font-weight: 600; font-size: 23px; line-height: 1;
-    letter-spacing: -0.015em; color: #edf1ee; display: inline-flex; align-items: baseline;
-  }
-  .footer__brand .brand-word { font-size: 28px; }
-  .brand-in {
-    background: linear-gradient(to bottom, #7ee8fa, #5cc8f5 55%, #3b7ff0);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .brand-word sup {
-    font-family: var(--font-text); font-weight: 600; font-size: 0.36em;
-    letter-spacing: 0; margin-left: 0.1em; color: var(--muted); vertical-align: super;
-  }
-
-  /* hero: desktop dashboard + overlapping mobile app showcase, balanced in the first screen */
-  @media (min-width: 1024px) {
-    .hero--split .hero__grid { align-items: center; align-content: center; }
-    .hero--split .hero__text { align-self: center; }
-  }
-  .hero__product {
-    display: flex; align-items: center; justify-content: center;
-    background: transparent; border-radius: 0; overflow: visible;
-  }
-  .hero-product {
-    position: relative; isolation: isolate; width: 100%; padding: 40px 52px 52px 0;
-  }
-  /* depth: a tricolour glow behind the pair, a soft floor shadow under it */
-  .hero-product::before {
-    content: ""; position: absolute; z-index: -1; inset: -6% -4% 4% -8%; pointer-events: none;
-    background:
-      radial-gradient(45% 55% at 22% 30%, rgb(255 153 51 / .26), transparent 70%),
-      radial-gradient(40% 50% at 88% 78%, rgb(19 136 8 / .30), transparent 70%),
-      radial-gradient(50% 50% at 55% 50%, rgb(245 244 239 / .06), transparent 75%);
-    filter: blur(28px);
-  }
-  .hero-product::after {
-    content: ""; position: absolute; z-index: -1; left: 6%; right: 10%; bottom: 14px; height: 48px;
-    background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / .9), transparent 72%); filter: blur(14px); pointer-events: none;
-  }
-  .hero-product__desktop {
-    display: block; width: 100%; height: auto; border-radius: 16px; padding: 6px;
-    background: linear-gradient(180deg, #2a2f2c, #121513);
-    border: 1px solid rgb(255 255 255 / .16);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / .14),
-      0 2px 4px rgb(0 0 0 / .4), 0 12px 24px -6px rgb(0 0 0 / .6), 0 40px 90px -10px rgb(0 0 0 / .9),
-      0 0 120px -30px rgb(255 153 51 / .35);
-  }
-  .hero-product__mobile {
-    position: absolute; right: 0; bottom: 0; width: 28%; height: auto; border-radius: 22px; padding: 3px;
-    background: linear-gradient(180deg, #2c302e, #121513);
-    border: 1px solid rgb(255 255 255 / .2);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / .12),
-      -10px 0 28px -14px rgb(0 0 0 / .7), 0 22px 44px -12px rgb(0 0 0 / .85),
-      0 0 60px -26px rgb(19 136 8 / .35);
-  }
-  /* entrance, once on load: the dashboard rises, the phone follows a beat later */
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-product__desktop { animation: hp-rise 900ms cubic-bezier(.23,1,.32,1) 120ms both; }
-    .hero-product__mobile { animation: hp-rise-phone 900ms cubic-bezier(.23,1,.32,1) 380ms both; }
-    .hero-product::before { animation: hp-glow 1400ms ease-out both; }
-  }
-  @keyframes hp-rise { from { opacity: 0; transform: translateY(28px) scale(.98); } }
-  @keyframes hp-rise-phone { from { opacity: 0; transform: translateY(48px); } }
-  @keyframes hp-glow { from { opacity: 0; } }
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    .hero-product { padding: 28px 32px 40px 0; }
-    .hero-product__desktop { border-radius: 13px; padding: 5px; }
-    .hero-product__mobile { border-radius: 16px; }
-  }
-  @media (max-width: 1023px) {
-    .hero--split .hero__grid { justify-content: space-between; }
-    .hero__product { align-items: center; }
-    .hero-product { padding: 28px 40px 42px 0; }
-  }
-  @media (max-width: 639px) {
-    .hero__product { align-items: flex-start; margin-top: var(--s-5); }
-    .hero-product { padding: 14px 24px 26px 0; }
-    .hero-product__desktop { border-radius: 10px; padding: 3px; }
-    .hero-product__mobile { width: 29%; border-radius: 13px; }
-    .hero__facts { display: none; }
-  }
-
-  /* verify: Step 1 (Private ChqIn Vault) -> Step 2 (Interactive Place Consent Card) */
-  @media (min-width: 1024px) {
-    #verify .grid:has(> #verify-h) { align-items: end; }
-  }
-  .vflow {
-    position: relative; display: grid; grid-template-columns: minmax(0, 5fr) 52px minmax(0, 7fr);
-    align-items: stretch; margin-top: clamp(18px, 2.6vh, var(--s-6)); min-height: 0;
-  }
-  .vcard {
-    position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0;
-    border-radius: 20px; overflow: hidden;
-  }
-  .vcard--vault {
-    background:
-      radial-gradient(80% 60% at 15% 0%, rgb(76 199 100 / .09), transparent 65%),
-      linear-gradient(165deg, #151a17 0%, #0e1210 100%);
-    border: 1px solid rgb(255 255 255 / .11);
-    box-shadow: 0 24px 60px -24px rgb(0 0 0 / .85);
-    color: #edf1ee;
-  }
-  .vcard__top {
-    flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 18px 24px 14px; border-bottom: 1px solid rgb(255 255 255 / .08);
-  }
-  .vcard__step { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .vcard__num {
-    flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
-    font: 600 12px/1 var(--font-mono); color: var(--saffron);
-    background: rgb(255 153 51 / .12); box-shadow: inset 0 0 0 1px rgb(255 153 51 / .4);
-  }
-  .vcard__title { font: 600 16px/1.2 var(--font-text); color: #f3f6f4; }
-  .vcard__sub { font: 400 12.5px/1.3 var(--font-text); color: #959c97; margin-top: 2px; }
-  .vcard__badge {
-    flex: none; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
-    border-radius: 999px; font: 500 12px/1 var(--font-text);
-    color: var(--green-ink); background: rgb(76 199 100 / .13); box-shadow: inset 0 0 0 1px rgb(76 199 100 / .3);
-  }
-  .vcard__badge svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  .vlist { list-style: none; margin: 0; padding: 4px 0; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; }
-  .vitem {
-    display: flex; align-items: center; gap: 14px; padding: 11px 24px;
-    border-bottom: 1px solid rgb(255 255 255 / .05);
-    transition: background-color 220ms ease;
-  }
-  .vitem:last-child { border-bottom: 0; }
-  .vitem.is-shared { background: rgb(76 199 100 / .07); }
-  .vitem__ic {
-    flex: none; width: 36px; height: 36px; padding: 9px; border-radius: 10px;
-    background: rgb(255 255 255 / .06); fill: none; stroke: #c5cac6; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
-    transition: stroke 220ms ease, background-color 220ms ease;
-  }
-  .vitem.is-shared .vitem__ic { stroke: var(--green-ink); background: rgb(76 199 100 / .14); }
-  .vitem__txt { min-width: 0; flex: 1; display: grid; gap: 2px; }
-  .vitem__name { font: 500 15px/1.25 var(--font-text); color: #edf1ee; }
-  .vitem__meta { font: 400 12.5px/1.25 var(--font-text); color: #8d948f; }
-  .vitem__pill {
-    flex: none; font: 500 11.5px/1 var(--font-mono); padding: 6px 10px; border-radius: 999px;
-    color: #959c97; background: rgb(255 255 255 / .06);
-    transition: color 220ms ease, background-color 220ms ease;
-  }
-  .vitem.is-shared .vitem__pill { color: var(--green-ink); background: rgb(76 199 100 / .14); }
-  .vcard__foot {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 14px 24px; border-top: 1px solid rgb(255 255 255 / .07);
-    font: 400 13px/1.3 var(--font-text); color: #8d948f;
-  }
-
-  .vbridge {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-    position: relative;
-  }
-  .vbridge::before {
-    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; z-index: 0;
-    background: linear-gradient(90deg, rgb(76 199 100 / .2), rgb(255 153 51 / .55), rgb(76 199 100 / .5));
-  }
-  .vbridge__orb {
-    position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
-    background: #141916; border: 1px solid rgb(255 153 51 / .5);
-    box-shadow: 0 0 24px rgb(255 153 51 / .28);
-  }
-  .vbridge__orb svg { width: 16px; height: 16px; fill: none; stroke: var(--saffron); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-  .vcard--place {
-    background: #f7f8f6; color: #121614;
-    border: 1px solid rgb(255 255 255 / .65);
-    box-shadow: 0 28px 64px -20px rgb(0 0 0 / .75), 0 0 80px -30px rgb(255 153 51 / .22);
-  }
-  .vcard--place .vcard__top { border-bottom-color: rgb(18 22 20 / .09); padding-bottom: 14px; }
-  .vcard--place .vcard__num { color: #b85c00; background: rgb(255 153 51 / .16); box-shadow: inset 0 0 0 1px rgb(255 153 51 / .4); }
-  .vcard--place .vcard__title { color: #121614; }
-  .vcard--place .vcard__sub { color: #5b625e; }
-
-  .vtabs {
-    flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 24px;
-    background: #eef1ee; border-bottom: 1px solid rgb(18 22 20 / .08);
-  }
-  .vtab {
-    display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px;
-    font: 500 13px/1 var(--font-text); color: #474d49; background: rgb(255 255 255 / .75);
-    border: 1px solid rgb(18 22 20 / .1); cursor: pointer; user-select: none;
-    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
-  }
-  .vtab:hover { background: #ffffff; color: #121614; }
-  .vtab[aria-selected="true"] {
-    background: #121614; color: #ffffff; border-color: #121614;
-    box-shadow: 0 4px 12px rgb(18 22 20 / .18);
-  }
-  .vtab img { width: 14px; height: 14px; }
-  .vtab[aria-selected="true"] img { filter: invert(1); }
-
-  .vconsent { list-style: none; margin: 0; padding: 4px 0; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; }
-  .vcrow {
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    padding: 10px 24px; border-bottom: 1px solid rgb(18 22 20 / .07);
-    cursor: pointer; user-select: none; transition: background-color 180ms ease;
-  }
-  .vcrow:last-child { border-bottom: 0; }
-  .vcrow:hover { background: rgb(18 22 20 / .025); }
-  .vcrow__txt { min-width: 0; display: grid; gap: 2px; }
-  .vcrow__name { font: 500 15px/1.25 var(--font-text); color: #121614; }
-  .vcrow__why { font: 400 12.5px/1.25 var(--font-text); color: #5b625e; }
-  .vcrow__right { display: flex; align-items: center; gap: 10px; flex: none; }
-  .vcrow__tag {
-    font: 500 11.5px/1 var(--font-mono); color: #6b726d;
-    transition: color 200ms ease;
-  }
-  .vcrow.is-on .vcrow__tag { color: #13762a; }
-  .vswitch {
-    position: relative; width: 40px; height: 24px; border-radius: 999px; flex: none;
-    background: #cfd5d1; transition: background-color 220ms var(--ease);
-  }
-  .vswitch i {
-    position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
-    background: #ffffff; box-shadow: 0 1px 3px rgb(0 0 0 / .24);
-    transition: transform 220ms var(--ease);
-  }
-  .vcrow.is-on .vswitch { background: #16a34a; }
-  .vcrow.is-on .vswitch i { transform: translateX(16px); }
-
-  .vcard--place .vcard__foot {
-    flex: none; background: #eef1ee; border-top-color: rgb(18 22 20 / .08); color: #474d49;
-    padding-right: 58px;
-  }
-  .vcount {
-    font: 600 12.5px/1 var(--font-mono); color: #13762a; background: rgb(19 136 8 / .11);
-    padding: 6px 10px; border-radius: 999px;
-  }
-  @media (min-width: 1024px) and (max-height: 820px), (min-width: 1024px) and (max-width: 1279px) {
-    #verify .section-head { margin-bottom: 0; }
-    .vflow { margin-top: 16px; }
-    .vcard { border-radius: 16px; }
-    .vcard__top { padding: 12px 18px 10px; }
-    .vcard__title { font-size: 15px; }
-    .vcard__sub { font-size: 12px; }
-    .vitem { padding: 7px 18px; gap: 10px; }
-    .vitem__ic { width: 30px; height: 30px; padding: 6px; border-radius: 8px; }
-    .vitem__name, .vcrow__name { font-size: 14px; line-height: 1.2; }
-    .vitem__meta, .vcrow__why { font-size: 11.5px; line-height: 1.2; }
-    .vtabs { padding: 8px 18px; gap: 5px; }
-    .vtab { height: 28px; padding: 0 10px; font-size: 12px; }
-    .vcrow { padding: 6px 18px; }
-    .vswitch { width: 36px; height: 21px; }
-    .vswitch i { width: 15px; height: 15px; }
-    .vcrow.is-on .vswitch i { transform: translateX(15px); }
-    .vcard__foot { padding: 9px 18px; font-size: 12px; }
-    .vcard--place .vcard__foot { padding-right: 54px; }
-  }
-  @media (max-width: 1023px) {
-    .vflow { grid-template-columns: minmax(0, 1fr); gap: 14px; flex: none !important; }
-    .vbridge { height: 28px; }
-    .vbridge::before { left: 50%; right: auto; top: 0; bottom: 0; width: 2px; height: auto;
-      background: linear-gradient(180deg, rgb(76 199 100 / .25), rgb(255 153 51 / .55), rgb(76 199 100 / .5)); }
-    .vbridge__orb { width: 34px; height: 34px; transform: rotate(90deg); }
-  }
-  @media (max-width: 639px) {
-    #verify { --hm: 2; }
-    .vcard__top { padding: 14px 16px 12px; }
-    .vitem { padding: 10px 16px; gap: 10px; }
-    .vitem__ic { width: 32px; height: 32px; padding: 7px; }
-    .vtabs { padding: 10px 16px; }
-    .vtab { height: 29px; padding: 0 10px; font-size: 12px; }
-    .vcrow { padding: 10px 16px; }
-    .vcard__foot { padding: 12px 16px; }
-    .vcard--place .vcard__foot { padding-right: 16px; }
-  }
-  /* verify: one canvas tells it. Left: scattered details fuse into one verified core. Right: streams carry only what each place asked for. */
-  .vfl { position: relative; display: flex; flex-direction: column; margin-top: var(--s-7); min-height: 0; }
-  .vfl__stage { position: relative; flex: 1 1 0; min-height: 440px; border-radius: 20px; overflow: hidden; border: 1px solid rgb(255 255 255 / .08);
-    background: radial-gradient(40% 70% at 26% 56%, rgb(255 153 51 / .09), transparent 70%), radial-gradient(35% 70% at 84% 56%, rgb(19 136 8 / .09), transparent 70%), #0f1211; }
-  .vfl__cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .vfl__step { position: absolute; z-index: 3; top: 24px; display: flex; gap: 12px; align-items: flex-start; max-width: 330px; pointer-events: none; }
-  .vfl__step--1 { left: 28px; }
-  .vfl__step--2 { left: calc(70% - 22px); }
-  .vfl__step .step-num { flex: none; border-color: var(--saffron); color: var(--saffron); background: #0f1211; }
-  .vfl__step h3 { margin: 0; font-size: 19px; line-height: 1.25; }
-  .vfl__step p { margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: #9aa19c; }
-  .vfl__core, .vfl__place { position: absolute; z-index: 2; pointer-events: none; display: grid; gap: 2px; }
-  .vfl__core { translate: -50% 0; text-align: center; }
-  .vfl__core b, .vfl__place b { font: 600 15px/1.2 var(--font-text); color: var(--india-white); }
-  .vfl__core em { font: 500 12px/1.2 var(--font-text); font-style: normal; color: var(--saffron); transition: color 240ms ease; }
-  .vfl__core.is-on em { color: var(--green-ink); }
-  .vfl__place { translate: 0 -50%; opacity: .5; transition: opacity 300ms ease; }
-  .vfl__place small { font: 400 12px/1.3 var(--font-text); color: #8d948f; white-space: nowrap; }
-  .vfl__place.is-on { opacity: 1; }
-  .vfl__key { position: absolute; z-index: 2; left: 28px; bottom: 20px; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font: 400 12px/1.2 var(--font-text); color: #9aa19c; pointer-events: none; }
-  .vfl__key li { display: flex; align-items: center; gap: 7px; }
-  .vfl__key i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
-  .vfl__key .is-stay i { box-shadow: none; }
-  .vfl__pause { position: absolute; z-index: 3; right: 16px; bottom: 16px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .14); background: rgb(15 18 17 / .8); color: #f5f4ef; cursor: pointer; transition: transform 160ms cubic-bezier(.23,1,.32,1); }
-  .vfl__pause:active { transform: scale(.95); }
-  .vfl__pause svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-  @media (max-width: 1023px) { .vfl { flex: none !important; } #verify { height: auto !important; min-height: 0 !important; } .vfl__stage { flex: none; height: 560px; } }
-  @media (max-width: 639px) {
-    .vfl__step { position: static; max-width: none; margin-bottom: 16px; }
-    .vfl__step--1 { order: 0; }
-    .vfl__stage { order: 1; height: 620px; }
-    .vfl__step--2 { order: 2; margin: 20px 0 0; }
-    .vfl__place { translate: -50% 0; text-align: center; }
-    .vfl__place small { white-space: normal; font-size: 10px; max-width: 64px; }
-    .vfl__place b { font-size: 12px; }
-    .vfl__key { left: 16px; right: 60px; bottom: 16px; }
-  }
-  /* standard: generative cards, dark, no UI; so they never read like the setup steps above */
-  #standard .std-art { position: relative; background: radial-gradient(70% 60% at 50% 100%, rgb(255 153 51 / .1), transparent 70%), #0e1110; border: 1px solid rgb(255 255 255 / .08); overflow: hidden; }
-  #standard .std-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  #standard .std-art__l { position: absolute; z-index: 1; left: 16px; font: 500 11px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: #8d948f; pointer-events: none; }
-  #standard .std-art__l--a { top: 16px; }
-  #standard .std-art__l--b { bottom: 16px; color: var(--green-ink); }
-  #standard canvas[data-art="gate"] ~ .std-art__l--b { bottom: auto; top: 16px; left: auto; right: 16px; }
-  #standard .std-art__l--c { left: 16px; bottom: 16px; color: var(--saffron); }
-  #standard canvas[data-art="veil"] ~ .std-art__l--b { bottom: auto; top: 16px; left: auto; right: 16px; }
-  #standard canvas[data-art="flow"] ~ .std-art__l--a { top: calc(36% - 30px); }
-  #standard canvas[data-art="flow"] ~ .std-art__l--b { bottom: auto; top: calc(70% - 30px); }
-  #standard .std-art .std-pause { position: absolute; z-index: 2; right: 12px; bottom: 12px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .14); background: rgb(14 17 16 / .8); color: #f5f4ef; cursor: pointer; }
-  #standard .std-art .std-pause svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-  /* polish */
-  .h-in { color: #5cc8f5; }   /* the logo's "In", so the capital I never reads as an l */
-  #how .ui-apps .ui-logo { background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); color: #edf1ee; }
-  #how .ui-apps .ui-logo svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-  #how .ui-app.is-on .ui-app__on::before { background: var(--green-ink); opacity: 1; }
-  .footer .footer__col a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; }
-  /* closing: one lit card, big heading left, the action right; no empty band under it */
-  #contact .closing__cta {
-    position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px;
-    padding: clamp(40px, 5vw, 72px); margin-bottom: clamp(56px, 7vw, 96px); border-radius: 24px; overflow: hidden;
-    background:
-      radial-gradient(60% 90% at 0% 0%, rgb(255 153 51 / .22), transparent 70%),
-      radial-gradient(50% 90% at 100% 100%, rgb(19 136 8 / .22), transparent 70%),
-      #121513;
-    border: 1px solid rgb(255 255 255 / .08);
-  }
-  #contact .closing__cta::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px;
-    background: linear-gradient(90deg, var(--saffron) 0 33.33%, var(--india-white) 0 66.66%, var(--india-green) 0); }
-  #contact .closing__cta .section-head { display: block; margin: 0 auto 0 0; max-width: 680px; text-align: left; grid-template-columns: none; }
-  #contact .closing__cta .section-head > * { grid-column: auto; margin-left: 0; }
-  #contact .closing__cta h2 { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.04; letter-spacing: -0.03em; margin: 0; }
-  #contact .closing__cta .section-head p { margin: 16px 0 0; font-size: clamp(16px, 1.4vw, 20px); color: #b7bcb8; max-width: 460px; }
-  #contact .closing__cta .btn { flex: none; }
-  @media (min-width: 768px) { #contact .closing__cta { flex-direction: row !important; align-items: flex-end !important; height: auto !important; } }
-  #contact .closing__cta { height: auto !important; min-height: 0 !important; }
-  @media (max-width: 767px) { #contact .closing__cta { flex-direction: column; align-items: stretch; } #contact .closing__cta .btn { width: 100%; justify-content: center; } }
-  main ~ #contact, #contact { min-height: 0 !important; }
-
-  /* verify: two labels say what each pane is; the hotel being checked in to links the two */
-  .app-caps { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); }
-  .app-caps p { margin: 0; padding: 0 0 12px 2px; display: flex; gap: 10px; align-items: baseline; font: 500 14px/1.3 var(--font-text); color: var(--ink); }
-  .app-caps p + p { padding-left: 24px; }
-  .app-caps span { font: 400 12px/1 var(--font-mono); color: var(--saffron); }
-  .app-caps + .app.ui { margin-top: 0; }
-  #verify .ui-win__row.is-now { background: rgb(255 153 51 / .07); box-shadow: inset 3px 0 0 var(--saffron); }
-  #verify .ui-win__row.is-now .ui-win__st { color: var(--saffron); border-color: rgb(255 153 51 / .4); }
-  #verify .ui-toggles .ui-title { color: var(--ink); }
-  #verify .vchip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px 0 8px; border-radius: 999px; white-space: nowrap;
-    font: 500 12px/1 var(--font-text); color: #8d948f; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); }
-  #verify .vchip svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  #verify .vchip--ok { color: var(--green-ink); background: rgb(76 199 100 / .1); box-shadow: inset 0 0 0 1px rgb(76 199 100 / .3); }
-  #verify .ui-tg.is-off .ui-tg__label { color: #8d948f; }
-  #verify .vchip { transition: color 240ms ease, background-color 240ms ease, box-shadow 240ms ease; }
-  #verify .vchip.is-wait { color: var(--saffron); background: rgb(255 153 51 / .08); box-shadow: inset 0 0 0 1px rgb(255 153 51 / .3); }
-  @media (min-width: 1024px) and (max-width: 1279px) { .app-caps { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-  @media (max-width: 1023px) { .app-caps { grid-template-columns: minmax(0, 1fr); } .app-caps p + p { display: none; } }
-  @media (max-width: 639px) { .app-caps p:first-child, .app-caps span { display: none; } .app-caps p + p { display: flex; padding-left: 2px; } }
-  /* app-frame (sections-library.md, app-frame) */
-  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-  @media (max-width: 1023px) {
-    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-    .app > .app__pane--list { max-height: 252px; }
-    .app > .app__pane--list::after { display: none; }
-    .app .ui-win__side { display: none; }
-    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-  }
-  @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
-  }
-
-  /* card groups: three cards stack past one screen below 1280, so those sections take two */
-  #how .panel, #standard .panel { --p-h: 300px; }
-  #how .ui-notify { width: 100%; }
-  @media (min-width: 1280px) { #how .panel { --p-h: 420px; } }
-  @media (min-width: 640px) and (max-width: 1279px) { #how, #standard { --h: 2 } }
-  @media (max-width: 639px) { #how .panel { --p-h: 300px; } #standard .panel { --p-h: 330px; } #how, #standard { --hm: 2 } }
-  #standard .ui-win { width: 456px; }
-  #standard .ui-check.is-done .ui-check__label { text-decoration: none; }
-
-  /* places: the twelve kinds as a two-column list, the diagram on the page's one effect */
-  #places .places-list { columns: 2; column-gap: var(--s-6); margin-top: var(--s-7); padding: 0; list-style: none; }
-  #places .places-list li { break-inside: avoid; padding-block: var(--s-3); border-bottom: 1px solid var(--line); font-size: var(--t-body); }
-  #places .places-panel { --p-h: 100%; min-height: 560px; height: 100%; }
-  @media (max-width: 1023px) { #places .places-panel { min-height: 380px; height: 380px; margin-top: var(--s-7); } }
-  @media (max-width: 639px) { #places .places-panel { min-height: 360px; height: 360px; margin-top: var(--s-6); } #places .places-list { margin-top: var(--s-5); } #places .places-list li { padding-block: var(--s-2); } }
-
-  /* the statement moment */
-  #bharat > .wrap {
-    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0; position: relative;
-  }
-  #bharat .bharat__line { display: flex; flex-direction: column; }
-  /* a band, not a screen: the statement sits between sections with room, not a whole empty viewport */
-  main > #bharat { height: auto !important; min-height: 0 !important; padding-block: clamp(72px, 9vw, 140px); overflow: clip; }
-  #bharat > .wrap::before {
-    content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(70%, 900px); height: 50%; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(35% 60% at 18% 50%, rgb(255 153 51 / .16), transparent 70%),
-      radial-gradient(30% 60% at 50% 50%, rgb(255 246 234 / .06), transparent 70%),
-      radial-gradient(35% 60% at 84% 50%, rgb(24 163 71 / .16), transparent 70%);
-    filter: blur(40px);
-  }
-  #bharat > .wrap > * { position: relative; z-index: 1; }
-  /* one sentence read in three lines: the small words sit on the big word's edges */
-  #bharat .bharat__eyebrow, #bharat .bharat__sub {
-    margin: 0; font: 500 clamp(20px, 2vw, 30px)/1.15 var(--font-display, var(--font-text)); letter-spacing: -0.03em; color: var(--india-white);
-  }
-  #bharat .bharat__eyebrow { padding-left: .5em; }
-  #bharat .bharat__sub { align-self: flex-end; color: var(--saffron); }
-  #bharat .mo-la__type {
-    font-size: clamp(72px, 13vw, 190px); font-weight: 700; line-height: .95; letter-spacing: -0.05em;
-    max-width: none; text-align: center; margin: .02em 0 -.04em;
-  }
-  /* places: one pass, every place. The pass stays; the place it arrives at changes. */
-  #places .pp { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; }
-  #places .pp__pass, #places .pp__place { width: min(100%, 420px); border-radius: 18px; }
-  #places .pp__pass { position: relative; padding: 16px 18px; color: #f5f4ef; background: linear-gradient(160deg, #1d2220, #0d100e);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 2px 4px rgb(0 0 0 / .2), 0 20px 40px -14px rgb(0 0 0 / .55); overflow: hidden; }
-  #places .pp__pass::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px;
-    background: linear-gradient(90deg, var(--saffron) 0 33.33%, var(--india-white) 0 66.66%, var(--india-green) 0); }
-  #places .pp__pass-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  #places .pp__pass-top img { height: 18px; width: auto; }
-  #places .pp__ok { display: inline-flex; align-items: center; gap: 5px; font: 500 11px/1 var(--font-text); color: var(--green-ink); padding: 5px 8px; border-radius: 99px; background: rgb(76 199 100 / .12); }
-  #places .pp__ok svg, #places .pp__st svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  #places .pp__who { display: flex; align-items: center; gap: 12px; }
-  #places .pp__av { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font: 600 13px/1 var(--font-text); color: #0b0d0c; background: var(--saffron); }
-  #places .pp__who b { display: block; font: 600 16px/1.2 var(--font-text); }
-  #places .pp__who small { font: 400 12px/1.4 var(--font-text); color: #9aa19c; }
-  #places .pp__wire { position: relative; width: 2px; height: 56px; background: repeating-linear-gradient(180deg, rgb(18 22 20 / .35) 0 4px, transparent 4px 8px); }
-  #places .pp__wire i { position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--saffron); box-shadow: 0 0 0 4px rgb(255 153 51 / .2); opacity: 0; }
-  #places .pp__place { display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: #fff; color: #121614;
-    box-shadow: 0 0 0 1px rgb(18 22 20 / .06), 0 2px 4px rgb(0 0 0 / .05), 0 18px 36px -16px rgb(60 40 10 / .35); overflow: hidden; }
-  #places .pp__place-in { display: grid; flex: 1; min-width: 0; }
-  #places .pp__n { font: 400 11px/1 var(--font-mono); color: #c46b12; letter-spacing: .02em; margin-bottom: 8px; }
-  #places .pp__name { font: 600 28px/1.1 var(--font-text); letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #places .pp__sub { margin-top: 4px; font: 400 13px/1.3 var(--font-text); color: #6b716d; }
-  #places .pp__st { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 99px; font: 500 12px/1 var(--font-text); white-space: nowrap;
-    color: #b4600f; background: rgb(255 153 51 / .14); transition: color 200ms ease, background-color 200ms ease; }
-  #places .pp__st svg { display: none; }
-  #places .pp__st.is-done { color: #13762a; background: rgb(19 136 8 / .12); }
-  #places .pp__st.is-done svg { display: block; }
-  #places .pp__st em { font-style: normal; }
-  @media (max-width: 639px) { #places .pp { padding: 20px; } #places .pp__name { font-size: 22px; white-space: normal; } #places .pp__wire { height: 40px; } #places .pp__place { flex-direction: column; align-items: flex-start; } }
-  #places .dg { --dg-muted: var(--ground-ink); }
-  #places .dg-node--disc .dg-cap__l { background: #fff; color: #121614; padding: 1px 5px; border-radius: 4px; }
-  /* places: a warm, tricolour-lit panel; the list row lights with the diagram */
-  #places .places-panel { background:
-      radial-gradient(55% 50% at 18% 12%, rgb(255 153 51 / .30), transparent 70%),
-      radial-gradient(55% 50% at 85% 90%, rgb(19 136 8 / .22), transparent 70%),
-      radial-gradient(40% 40% at 50% 50%, #ffffff, transparent 80%),
-      #f4efe6; }
-  #places .places-panel .fx, #places .places-panel canvas { display: none; }
-  #places .places-list li { transition: color 200ms ease, border-color 300ms ease, padding 300ms cubic-bezier(.23, 1, .32, 1); }
-  #places .places-list li.is-on { color: var(--saffron); border-color: rgb(255 153 51 / .5); padding-left: 6px; }
-  #places .places-list li.is-on::before { color: var(--green-ink); }
-  @media (min-width: 1024px) { #places .grid > .span-5 { display: flex; flex-direction: column; } #places .places-list { margin-top: auto; } }
-  #places .dg .dg-node:is(.is-hit, .is-done) > .dg-cap { color: #121614; }
-  @media (max-width: 639px) { #bharat .mo-la__type { font-size: 21vw; } #bharat .bharat__eyebrow, #bharat .bharat__sub { font-size: 6vw; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Outfit:wght@600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=9">
 </head>
 <body>
-<!-- type: software (site-kind software), a reusable arrival and check-in platform sold to organisations
-     deal: hero split, nav nav-centre, close close-type, footer footer-dark, rhythm surface-pairs, buttons tonal,
-           mark: the client's logo, ground sky, palette: the client's own (logo black, white, green), type hanken
-     effect: gradient-mesh in the one [data-visual] frame (#places)
-     moments: letters-assemble on #bharat -->
 
-<header class="nav nav--centre">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top" aria-label="ChqIn home"><img src="/favicon.png" alt="" width="28" height="28"><span class="brand-word">Chq<span class="brand-in">In</span><sup>™</sup></span></a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#verify">Identity <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-4">
-              <p class="t-label">For visitors</p>
-              <a href="#verify">Verify once<span>Arrive anywhere on ChqIn</span></a>
-            </div>
-            <div class="menu-col span-4">
-              <p class="t-label">For places</p>
-              <a href="#how">Set up in 3 steps<span>Configure, connect, automate</span></a>
-              <a href="#standard">The standard<span>Efficiency, security, privacy</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#how">Setup</a></div>
-      <div class="nav__item"><a class="nav__link" href="#places">Places</a></div>
-      <div class="nav__item"><a class="nav__link" href="#standard">Benefits</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="mailto:demo@chqin.example?subject=Book%20a%20demo">Book a demo</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
+<header class="nav" id="nav">
+  <a href="#top" class="wordmark" aria-label="ChqIn home">Chq<span class="in">In</span><sup>™</sup></a>
+  <nav class="navlinks" aria-label="Sections"><a href="#how">How it works</a><a href="#places">Places</a><a href="#standard">Why ChqIn</a></nav>
+  <a class="btn sm" href="#contact">Book a demo <span class="arr">↗</span></a>
 </header>
 
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Reusable arrival mechanism</p>
-        <h1 id="hero-h">Simplifying arrival</h1>
-        <p class="hero__lead">Check-in and access for hotels, airports, campuses and secure sites. Visitors verify once and arrive anywhere.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="mailto:demo@chqin.example?subject=Book%20a%20demo">Book a demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#how">See how it works</a>
-        </div>
-      </div>
-      <div class="hero__media hero__product span-7 start-6" data-visual>
-        <div class="hero-product">
-          <img class="hero-product__desktop" src="/hero-desktop.jpg" alt="ChqIn business dashboard" width="1500" height="770" fetchpriority="high">
-          <img class="hero-product__mobile" src="/hero-mobile.jpg" alt="ChqIn mobile app" width="768" height="1500" fetchpriority="high">
-        </div>
-      </div>
-    </div>
-    <dl class="hero__facts">
-      <div><dt>For visitors</dt><dd>Verify once, arrive anywhere</dd></div>
-      <div><dt>For places</dt><dd>Configure, connect, automate</dd></div>
-      <div><dt>Privacy</dt><dd>Only approved details shared</dd></div>
-      <div><dt>Industries</dt><dd>12 arrival categories</dd></div>
-    </dl>
-    </div>
-  </section>
-
-  <section class="section" id="verify" aria-labelledby="verify-h">
-    <div class="wrap">
-      <div class="grid">
-        <h2 id="verify-h" class="span-5">Verify once. <span class="saffron">Arrive anywhere.</span></h2>
-        <div class="span-6 start-7 stack-4">
-          <p class="t-lead">Your details stay yours. You decide what each place sees. Never start from zero again.</p>
-        </div>
-      </div>
-      <div class="vfl fill">
-        <div class="vfl__step vfl__step--1"><span class="step-num">1</span><div><h3>Verify once</h3><p>Your ID, face and phone are checked one time.</p></div></div>
-        <div class="vfl__step vfl__step--2"><span class="step-num">2</span><div><h3>Arrive anywhere</h3><p>Each place gets only the details it asked for.</p></div></div>
-        <div class="vfl__stage">
-          <canvas class="vfl__cv" role="img" aria-label="Scattered details (photo ID, face, phone, home address) come together into one verified ChqIn. From it, streams flow to a hotel, an airport, a campus, a stadium and an office; each stream carries only the details that place asked for, and the home address never leaves."></canvas>
-          <div class="vfl__core" data-core aria-hidden="true"><b>Your ChqIn</b><em>Verifying</em></div>
-          <div class="vfl__place" data-place="0" aria-hidden="true"><b>Hotel</b><small>Name · Photo ID · Phone</small></div>
-          <div class="vfl__place" data-place="1" aria-hidden="true"><b>Airport</b><small>Name · Photo ID</small></div>
-          <div class="vfl__place" data-place="2" aria-hidden="true"><b>Campus</b><small>Name · Phone</small></div>
-          <div class="vfl__place" data-place="3" aria-hidden="true"><b>Stadium</b><small>Name · Phone</small></div>
-          <div class="vfl__place" data-place="4" aria-hidden="true"><b>Office</b><small>Name · Photo ID</small></div>
-          <ul class="vfl__key" aria-hidden="true">
-            <li><i style="--c:#f5f4ef"></i>Name</li><li><i style="--c:#ff9933"></i>Photo ID</li><li><i style="--c:#4cc764"></i>Phone</li><li class="is-stay"><i style="--c:#6f7672"></i>Home address stays with you</li>
-          </ul>
-          <button class="vfl__pause" type="button" aria-label="Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4v8M10.5 4v8"/></svg></button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="how-h">Set up Chq<span class="h-in">In</span> at your place in 3 steps</h2>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-4 m-nolift">
-          <span class="step-num">1</span>
-          <h3>Configure.</h3>
-          <p>Set your rules once: what you need to know and who can enter.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:24px;--ay:40px" data-ui-loop>
-              <div class="ui ui-panel ui-toggles" data-ui="toggles" data-ui-opts='{"order":[2,1,2,1]}'>
-                <div class="ui-head"><div class="ui-title">Entry rules</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 of 4 on</div></div>
-                <ul class="ui-toggles__list">
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Photo ID</span><span class="ui-tg__sub">Required for every guest</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Phone number</span><span class="ui-tg__sub">Kept for the stay</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Invited guests only</span><span class="ui-tg__sub">Block C, after 22:00</span></span><span class="ui-switch is-on" aria-hidden="true"><i></i></span></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Home address</span><span class="ui-tg__sub">Not asked</span></span><span class="ui-switch" aria-hidden="true"><i></i></span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open span-4 m-nolift">
-          <span class="step-num">2</span>
-          <h3>Connect.</h3>
-          <p>Plug into your booking system, or accept invitations and walk-ins.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:40px">
-              <div class="ui ui-panel ui-apps" data-ui="integrations">
-                <div class="ui-head"><div class="ui-title">Arrivals come from</div><span class="ui-spacer"></span><div class="ui-meta" data-apps-count>3 connected</div></div>
-                <ul class="ui-apps__list">
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg></span><span class="ui-app__text"><span class="ui-app__name">Booking system</span><span class="ui-app__sub">Guests arrive with their booking</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span></span></li>
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 4.5 5.5 4.5 5.5-4.5"/></svg></span><span class="ui-app__text"><span class="ui-app__name">Invitations</span><span class="ui-app__sub">Hosts invite visitors by name</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span></span></li>
-                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9.5 9.5h1v1h-1zM12 12h1v1h-1z"/></svg></span><span class="ui-app__text"><span class="ui-app__name">Walk-ins</span><span class="ui-app__sub">A QR code at the door</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span></span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open span-4 m-nolift">
-          <span class="step-num">3</span>
-          <h3>Automate.</h3>
-          <p>Verification, consent and access run on technology.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:40px">
-              <div class="ui ui-notify" data-ui="notify">
-                <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Identity verified<time>now</time></span><span class="ui-note__body">Guest for Room 214, from the booking</span></span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Consent recorded<time>now</time></span><span class="ui-note__body">Name, photo ID and phone shared</span></span></li>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 13.5V3.5h7v10M10 7.5h3v6M6 8.5h1"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Access granted<time>now</time></span><span class="ui-note__body">Room key ready at the desk</span></span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="places" aria-labelledby="places-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5">
-          <h2 id="places-h">Wherever people arrive</h2>
-          <ul class="places-list">
-            <li>Hotels</li><li>Airports</li><li>Stadiums</li><li>Campuses</li><li>Residences</li><li>Places of worship</li>
-            <li>Defence</li><li>Borders</li><li>Ports</li><li>Immigration</li><li>Restricted zones</li><li>Critical infrastructure</li>
-          </ul>
-        </div>
-        <div class="panel places-panel span-6 start-7" data-ui-pause-host>
-          <div class="pp" role="img" aria-label="One verified ChqIn pass checking in at a hotel, an airport, a stadium, a campus and every other kind of place in the list">
-            <div class="pp__pass">
-              <div class="pp__pass-top"><img src="/logo.png" alt="" width="54" height="29"><span class="pp__ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg>Verified once</span></div>
-              <div class="pp__who"><span class="pp__av">AM</span><div><b>Ananya Mehta</b><small>One ID for every place</small></div></div>
-            </div>
-            <div class="pp__wire" aria-hidden="true"><i></i></div>
-            <div class="pp__place">
-              <div class="pp__place-in">
-                <span class="pp__n">01 / 12</span>
-                <b class="pp__name">Hotels</b>
-                <small class="pp__sub">Front desk · Room 214</small>
-              </div>
-              <span class="pp__st is-done"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5"/></svg><em>Checked in</em></span>
-            </div>
-          </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section statement" id="bharat" data-statement data-moment="letters-assemble" aria-labelledby="bharat-h">
-    <div class="wrap">
-      <div class="bharat__line">
-        <p class="bharat__eyebrow">Every arrival brings</p>
-        <h2 id="bharat-h" class="mo-la__type"><span class="bharat">BHARAT</span></h2>
-        <p class="bharat__sub">closer.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section ground-surface" id="standard" aria-labelledby="standard-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="standard-h">The new standard of arrival</h2>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-4 m-nolift">
-          <p class="t-label muted">Efficiency</p>
-          <h3>Shorter queues. No repeat forms.</h3>
-          <p>Your team does more with less effort.</p>
-          <div class="panel std-art">
-            <canvas data-art="flow" role="img" aria-label="Two queues: at a paper desk arrivals pile up and wait; with ChqIn they pass the gate in a steady stream without stopping."></canvas>
-            <span class="std-art__l std-art__l--a">Paper forms</span><span class="std-art__l std-art__l--b">With ChqIn</span>
-          </div>
-        </article>
-        <article class="card card--row card--open span-4 m-nolift">
-          <p class="t-label muted">Security</p>
-          <h3>Know who is entering</h3>
-          <p>Only approved people get in.</p>
-          <div class="panel std-art">
-            <canvas data-art="gate" role="img" aria-label="Arrivals reach the gate one at a time and are checked: approved people get a green tick and the gate opens; anyone not approved gets a cross and is turned away."></canvas>
-            <span class="std-art__l std-art__l--a">Arriving</span><span class="std-art__l std-art__l--b">Approved: inside</span><span class="std-art__l std-art__l--c">Not approved: turned away</span>
-          </div>
-        </article>
-        <article class="card card--row card--open span-4 m-nolift">
-          <p class="t-label muted">Privacy</p>
-          <h3>Collect only what each place needs</h3>
-          <p>Share only what people approve. Simpler compliance.</p>
-          <div class="panel std-art">
-            <canvas data-art="veil" role="img" aria-label="A person's twelve details stay inside their ChqIn; only the three the place asked for travel out to it."></canvas>
-            <span class="std-art__l std-art__l--a">Your details</span><span class="std-art__l std-art__l--b">What the place gets</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Simplify arrivals at your place</h2>
-        <p>Make every arrival easier for your people and your organisation.</p>
-      </div>
-      <a class="btn btn--primary" href="mailto:demo@chqin.example?subject=Book%20a%20demo">Book a demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo footer__brand" href="#top" aria-label="ChqIn home"><img src="/favicon.png" alt="" width="34" height="34"><span class="brand-word">Chq<span class="brand-in">In</span><sup>™</sup></span></a>
-          <p class="footer__lede">Reusable arrival mechanism.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Identity</h3><ul><li><a href="#verify">Verify once</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Setup</h3><ul><li><a href="#how">3 steps</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Places</h3><ul><li><a href="#places">Where it works</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Benefits</h3><ul><li><a href="#standard">The standard</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 ChqIn</span>
-        <div class="socials"></div>
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="atmos" id="atmos" aria-hidden="true"><div class="a a1"></div><div class="a a2"></div><div class="a a3"></div></div>
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="copy" id="copy">
+    <div class="label"><i></i>Reusable arrival mechanism<i></i></div>
+    <h1 aria-label="Simplifying arrival."><span class="line" data-split>Simplifying</span><span class="line grad" data-split>arrival.</span></h1>
+    <p class="lead" id="lead">Connecting people and places across industries.</p>
+    <div class="cta" id="cta"><a class="btn" href="#contact">Book a demo <span class="arr">↗</span></a></div>
+  </div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <svg class="trail" id="trail"><defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#5CC8F5" stop-opacity=".1"/><stop offset="1" stop-color="#5CC8F5" stop-opacity=".95"/></linearGradient></defs></svg>
+    <div class="card" id="card">
+      <div class="sheen"></div>
+      <div class="top"><span class="wordmark">Chq<span class="in">In</span></span><span class="vchip">✓ VERIFIED</span></div>
+      <div class="who"><span class="av">PI</span><span><b>Priya Iyer</b><small>One familiar way to arrive</small></span></div>
+      <div class="fields">
+        <div class="fd" data-k="Name"><span class="d"></span>Name</div>
+        <div class="fd" data-k="Photo ID"><span class="d"></span>Photo ID</div>
+        <div class="fd" data-k="Phone"><span class="d"></span>Phone</div>
+        <div class="fd lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Home address</div>
       </div>
     </div>
   </div>
+  <div class="caption" id="caption"></div>
+  <div class="dock" id="dock"></div>
+  <div class="scrollhint" id="hint"><span>Scroll: watch one verification work at five places</span><i></i></div><div class="prog" id="prog" aria-hidden="true"></div>
+</section>
+
+<!-- ============ VERIFY ============ -->
+<section class="sec alt" id="verify">
+  <div class="wrap">
+    <div class="head center reveal">
+      <div class="small">Verify once. Reuse securely.</div>
+      <div class="big gradtext">Arrive seamlessly.</div>
+      <p class="sub">Keep control of your details. Know what you share and with whom.</p>
+    </div>
+    <div class="vd panel reveal" id="vd">
+      <div class="step s1"><span class="n">1</span><span><b>Verified</b><small>Verify your details for secure reuse.</small></span></div>
+      <div class="step s2"><span class="n">2</span><span><b>Arrive anywhere</b><small>Share the required details with your consent.</small></span></div>
+      <div class="yc" id="yc">
+        <div class="top"><span class="wordmark">Chq<span class="in">In</span></span><span class="chip saff" id="ycChip">Verifying</span></div>
+        <p class="yh">Your ChqIn</p>
+        <ul>
+          <li data-f="Name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Name</li>
+          <li data-f="Photo ID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Photo ID</li>
+          <li data-f="Phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Phone</li>
+          <li class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Home address stays with you</li>
+        </ul>
+      </div>
+      <div class="wires" id="wires"><svg><defs><linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0"><stop offset="0" stop-color="#3B7FF0"/><stop offset="1" stop-color="#5CC8F5"/></linearGradient></defs></svg></div>
+      <div class="prow" id="prow">
+        <div class="pr" data-asks="Name,Photo ID,Phone"><b>Hotel</b><span class="chips"><span class="chip">Name</span><span class="chip">Photo ID</span><span class="chip">Phone</span></span></div>
+        <div class="pr" data-asks="Name,Photo ID"><b>Airport</b><span class="chips"><span class="chip">Name</span><span class="chip">Photo ID</span></span></div>
+        <div class="pr" data-asks="Name,Phone"><b>Campus</b><span class="chips"><span class="chip">Name</span><span class="chip">Phone</span></span></div>
+        <div class="pr" data-asks="Name,Phone"><b>Stadium</b><span class="chips"><span class="chip">Name</span><span class="chip">Phone</span></span></div>
+        <div class="pr" data-asks="Name,Photo ID"><b>Office</b><span class="chips"><span class="chip">Name</span><span class="chip">Photo ID</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SETUP ============ -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <h2 class="h2 center reveal">Connect your place in 3 steps</h2>
+    <div class="steps3">
+      <div class="col reveal">
+        <span class="num">1</span><h3>Configure.</h3><p>Define your arrival rules and entry requirements.</p>
+        <div class="frame"><div class="inner" id="rules">
+          <div class="ih"><span>Entry rules</span><span class="chip" id="ruleCount">0 of 4 on</span></div>
+          <div class="row"><span><b>Photo ID</b><small>Required for every guest</small></span><span class="tg" data-on></span></div>
+          <div class="row"><span><b>Phone number</b><small>Kept for the stay</small></span><span class="tg" data-on></span></div>
+          <div class="row"><span><b>Invited guests only</b><small>Block C, after 22:00</small></span><span class="tg" data-on></span></div>
+          <div class="row"><span><b>Home address</b><small>Not asked</small></span><span class="tg"></span></div>
+        </div></div>
+      </div>
+      <div class="col reveal">
+        <span class="num">2</span><h3>Connect.</h3><p>Connect your existing systems, manage invitations or accept walk-ins.</p>
+        <div class="frame"><div class="inner" id="arrivals">
+          <div class="ih"><span>Arrivals come from</span><span class="chip" id="connCount">0 connected</span></div>
+          <div class="row"><span class="rl"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg></span><span><b>Booking system</b><small>Guests arrive with their booking</small></span></span><span class="chip green pop">Connected</span></div>
+          <div class="row"><span class="rl"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span><b>Invitations</b><small>Hosts invite visitors by name</small></span></span><span class="chip green pop">Connected</span></div>
+          <div class="row"><span class="rl"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></span><span><b>Walk-ins</b><small>A QR code at the door</small></span></span><span class="chip green pop">Connected</span></div>
+        </div></div>
+      </div>
+      <div class="col reveal">
+        <span class="num">3</span><h3>Automate.</h3><p>Automate verification, consent and arrival workflows.</p>
+        <div class="frame"><div class="inner" id="auto"><div class="tl"><span class="line"></span>
+          <div class="ev"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><span class="t"><b>Details verified<span>now</span></b><small>Guest for Room 214, from the booking</small></span></div>
+          <div class="ev"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="t"><b>Consent recorded<span>now</span></b><small>Name, photo ID and phone shared</small></span></div>
+          <div class="ev"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></span><span class="t"><b>Access granted<span>now</span></b><small>Room key ready at the desk</small></span></div>
+        </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLACES ============ -->
+<section class="sec deep" id="places">
+  <div class="wrap">
+    <h2 class="h2 reveal">Different places. One way to arrive.</h2>
+    <button class="pcpause" id="pcPause" type="button" aria-pressed="false">Pause</button>
+    <div class="plgrid">
+      <div class="plist reveal" id="plist"></div>
+      <div class="pstage reveal">
+        <span class="b1"></span><span class="b2"></span>
+        <div class="vo"><span class="av">AM</span><span><small>VERIFIED ONCE</small><b>Ananya Mehta</b><p>One familiar way to arrive</p></span>
+          <span class="tri" style="transform:translateY(-50%)"><i style="background:#F19625"></i><i style="background:rgba(255,255,255,.9)"></i><i style="background:#208848"></i></span></div>
+        <div class="wire"></div>
+        <div class="pc"><span class="swap" id="pcBody"><small id="pcN">01 / 12</small><h3 id="pcName">Hotels</h3><span class="sub2" id="pcSub">Front desk · Room 214</span></span><span class="ok">✓ Checked in</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<section class="statement" id="bharat">
+  <div class="st-in reveal">
+    <span class="lead2">Every arrival brings</span>
+    <div class="bharat" id="bh">BHARAT</div>
+    <span class="closer">closer.</span>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section class="sec alt" id="standard">
+  <div class="wrap">
+    <h2 class="h2 reveal">A new standard for arrival.</h2>
+    <div class="b3">
+      <div class="reveal"><div class="txt"><span class="eyebrow">Efficiency</span><h3>Shorter queues. Fewer forms.</h3><p>Your team does more with less effort.</p></div>
+        <div class="viz" id="vEff"><span class="lab" style="left:28px;top:84px">PAPER FORMS</span><span class="lab" style="left:28px;top:196px;color:var(--blue-light)">WITH CHQIN</span></div></div>
+      <div class="reveal"><div class="txt"><span class="eyebrow">Security</span><h3>Know who is entering</h3><p>Enable authorised access</p></div>
+        <div class="viz" id="vSec"><span class="lab" style="left:24px;top:22px">ARRIVING</span><span class="lab" style="right:24px;top:22px;color:#6FDB9C">APPROVED: INSIDE</span><span class="lab" style="left:24px;bottom:22px;color:var(--saffron)">NOT APPROVED: TURNED AWAY</span></div></div>
+      <div class="reveal" id="privacy"><div class="txt"><span class="eyebrow">Privacy</span><h3>Collect only what each place needs</h3><p>Enable transparent, purpose-based sharing.</p></div>
+        <div class="viz" id="vPri"><span class="lab" style="left:24px;top:22px">YOUR DETAILS</span><span class="lab" style="right:24px;top:22px;color:var(--blue-light)">WHAT THE PLACE GETS</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ CLOSING + FOOTER ============ -->
+<footer class="closing" id="contact">
+  <div class="cta-wrap reveal">
+    <div class="cta-p" id="ctaBox">
+      <span class="laser" aria-hidden="true"></span><span class="laser blur" aria-hidden="true"></span><span class="sheen2" aria-hidden="true"></span>
+      <div class="cta-copy"><h2>Simplify arrivals at your place</h2><p>Make every arrival easier for your people and your organisation.</p><p class="cta-note">Each place sees only the details it asks for, and only what the person approves. The button opens your email app, or write to <a href="mailto:chqin.in@gmail.com">chqin.in@gmail.com</a>. We reply by email.</p></div>
+      <div class="cta-act">
+        <div class="tiles" aria-hidden="true"><i style="width:560px;height:560px"></i><i style="width:400px;height:400px"></i><i class="core" style="width:250px;height:250px"></i></div>
+        <a class="btn" href="mailto:chqin.in@gmail.com?subject=Book%20a%20demo">Book a demo <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="copyr">© 2026 ChqIn · <a href="#privacy">Privacy</a> · <a href="mailto:chqin.in@gmail.com">chqin.in@gmail.com</a></div>
 </footer>
 
-<script type="module">
-  // verify: interactive vault -> place consent showcase (click tabs or toggles, or auto-cycle gently)
-  import(/* @vite-ignore */ new URL('/assets/ui/ui.js', location.href).href).then(({ loop }) => {
-    const app = document.querySelector('[data-verify-app]'); if (!app) return;
-    const tabs = [...app.querySelectorAll('[data-vtab]')];
-    const vaultItems = [...app.querySelectorAll('[data-field]')];
-    const consentRows = [...app.querySelectorAll('[data-cfield]')];
-    const titleEl = app.querySelector('[data-vplace-title]'), subEl = app.querySelector('[data-vplace-sub]');
-    const footEl = app.querySelector('[data-vfoot]'), countEl = app.querySelector('[data-vcount]');
-
-    const PLACES = {
-      hotel: {
-        title: 'Lakeside hotel, Udaipur',
-        fields: ['name', 'id', 'phone'],
-        foot: 'Only approved details reach the desk.',
-        why: { name: 'For room reservation match', id: 'Shared as verified status', phone: 'For check-out & key updates', address: 'Not needed for this stay', dob: 'Not needed for this stay' }
-      },
-      airport: {
-        title: 'Terminal 3, Delhi Airport',
-        fields: ['name', 'id'],
-        foot: 'Gate verification only. Contact stays private.',
-        why: { name: 'Matched to boarding pass', id: 'Verified identity check', phone: 'Not asked at the gate', address: 'Not asked at the gate', dob: 'Not asked at the gate' }
-      },
-      campus: {
-        title: 'University campus, Pune',
-        fields: ['name', 'phone'],
-        foot: 'Host arrival alert only. ID number stays hidden.',
-        why: { name: 'Shown to your host', id: 'Not needed for guest entry', phone: 'For visitor pass SMS', address: 'Not needed on campus', dob: 'Not needed on campus' }
-      },
-      stadium: {
-        title: 'City stadium, Kolkata',
-        fields: ['name'],
-        foot: 'Fast turnstile entry. Zero contact info shared.',
-        why: { name: 'Ticket holder verification', id: 'Not needed at turnstile', phone: 'Not needed at turnstile', address: 'Not needed at turnstile', dob: 'Not needed at turnstile' }
-      }
-    };
-    const keys = Object.keys(PLACES);
-    let active = new Set(PLACES.hotel.fields);
-    let manual = false, idx = 0;
-
-    const sync = () => {
-      vaultItems.forEach(el => {
-        const on = active.has(el.dataset.field);
-        el.classList.toggle('is-shared', on);
-        el.querySelector('[data-vpill]').textContent = on ? 'Shared' : 'Private';
-      });
-      consentRows.forEach(el => {
-        const on = active.has(el.dataset.cfield);
-        el.classList.toggle('is-on', on);
-        el.setAttribute('aria-checked', String(on));
-        el.querySelector('[data-ctag]').textContent = on ? 'Approved' : 'Private';
-      });
-      countEl.textContent = `${active.size} of 5 shared`;
-    };
-
-    const selectPlace = (key) => {
-      const p = PLACES[key]; if (!p) return;
-      tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.vtab === key)));
-      titleEl.textContent = p.title;
-      subEl.textContent = `Asks for ${p.fields.length} ${p.fields.length === 1 ? 'detail' : 'details'} · click to toggle`;
-      footEl.textContent = p.foot;
-      consentRows.forEach(el => { el.querySelector('[data-cwhy]').textContent = p.why[el.dataset.cfield] || ''; });
-      active = new Set(p.fields);
-      sync();
-    };
-
-    tabs.forEach(t => {
-      const pick = () => { manual = true; selectPlace(t.dataset.vtab); };
-      t.addEventListener('click', pick);
-      t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-    });
-    consentRows.forEach(row => {
-      const toggle = () => {
-        manual = true;
-        const k = row.dataset.cfield;
-        if (active.has(k)) active.delete(k); else active.add(k);
-        sync();
-      };
-      row.addEventListener('click', toggle);
-      row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-    });
-
-    selectPlace('hotel');
-    loop(app.querySelector('.vcard--place'), async api => {
-      await api.wait(3200);
-      if (manual) return;
-      idx = (idx + 1) % keys.length;
-      selectPlace(keys[idx]);
-    }, { still: () => selectPlace('hotel') });
-  });
-</script>
-<script>
-/* verify flow (canvas, no library). One cycle is 9 s:
-   0.3-2.4 s  scattered details spiral into one core (eased spiral, seeded start points)
-   2.4-2.9 s  the core's tricolour ring closes: "Verified once"
-   2.9-7.6 s  streams leave the core on quadratic paths; each place receives only the kinds it asked for
-   7.6-9.0 s  hold, then restart
-   The home-address dots never leave: they keep orbiting the core.
-   Paused off screen, on the pause button and when the tab is hidden; under reduced motion it draws the finished state once. */
-(() => {
-  const stage = document.querySelector('#verify .vfl__stage'); if (!stage) return;
-  const cv = stage.querySelector('canvas'), ctx = cv.getContext('2d');
-  const coreEl = stage.querySelector('[data-core]'), placeEls = [...stage.querySelectorAll('[data-place]')], btn = stage.querySelector('.vfl__pause');
-  const COL = ['#f5f4ef', '#ff9933', '#4cc764', '#6f7672'];   // name, photo ID, phone, home address
-  const ASK = [[0, 1, 2], [0, 1], [0, 2], [0, 2], [0, 1]];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seed = 7; const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-  let W = 0, H = 0, phone = false, core = { x: 0, y: 0 }, places = [], bits = [];
-  const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
-  const layout = () => {
-    const b = stage.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    phone = W < 600;
-    core = phone ? { x: W * .5, y: H * .3 } : { x: W * .3, y: H * .58 };
-    places = placeEls.map((el, i) => phone ? { x: W * (.1 + i * .2), y: H * .72 } : { x: W * .7, y: H * (.3 + i * .13) });
-    coreEl.style.left = core.x + 'px'; coreEl.style.top = (core.y + 40) + 'px';
-    placeEls.forEach((el, i) => { const p = places[i]; el.style.left = (phone ? p.x : p.x + 20) + 'px'; el.style.top = (phone ? p.y + 16 : p.y) + 'px'; });
-    seed = 7;
-    const spread = phone ? Math.min(W * .42, 170) : Math.min(W * .2, 230);
-    bits = Array.from({ length: 60 }, (_, i) => {
-      const a = rand() * Math.PI * 2, d = spread * (.45 + rand() * .65);
-      return { k: i % 4, dx: Math.cos(a) * d, dy: Math.sin(a) * d * .75, spin: 1 + rand() * 1.4, lag: rand() * .35, orb: rand() * Math.PI * 2, rr: 30 + rand() * 12 };
-    });
-  };
-  const ctrl = p => ({ x: (core.x + p.x) / 2, y: phone ? (core.y + p.y) / 2 : core.y + (p.y - core.y) * .2 });
-  const bez = (p, t) => { const c = ctrl(p), u = 1 - t; return { x: u * u * core.x + 2 * u * t * c.x + t * t * p.x, y: u * u * core.y + 2 * u * t * c.y + t * t * p.y }; };
-  const dot = (x, y, r, c, a) => { ctx.globalAlpha = a; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); };
-  const tick = (x, y, s, c) => { ctx.globalAlpha = 1; ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(x - s, y); ctx.lineTo(x - s * .3, y + s * .7); ctx.lineTo(x + s, y - s * .6); ctx.stroke(); };
-  const S0 = 2.9, S1 = 7.6, DUR = 1.3, GAP = .16;
-  const draw = T => {
-    ctx.clearRect(0, 0, W, H);
-    // the paths, faint
-    ctx.setLineDash([2, 6]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(245,244,239,.14)'; ctx.globalAlpha = 1;
-    places.forEach(p => { const c = ctrl(p); ctx.beginPath(); ctx.moveTo(core.x, core.y); ctx.quadraticCurveTo(c.x, c.y, p.x, p.y); ctx.stroke(); });
-    ctx.setLineDash([]);
-    // gathering: every detail spirals into the core; the address ones stay in orbit
-    const g = (T - .3) / 2.1;
-    bits.forEach(s => {
-      const t = ease((g - s.lag) / .65);
-      if (t >= 1) { if (s.k === 3) { const o = s.orb + T * .5; dot(core.x + Math.cos(o) * s.rr, core.y + Math.sin(o) * s.rr * .85, 2, COL[3], .85); } return; }
-      const a = (1 - t) * s.spin * Math.PI, R = 1 - t, ca = Math.cos(a), sa = Math.sin(a);
-      dot(core.x + (s.dx * ca - s.dy * sa) * R, core.y + (s.dx * sa + s.dy * ca) * R, 2.4, COL[s.k], .35 + .6 * (1 - R * .5));
-    });
-    // the core: a soft glow, then a tricolour ring that closes, then a check
-    const v = Math.min(1, Math.max(0, (T - 2.4) / .5));
-    const gl = ctx.createRadialGradient(core.x, core.y, 0, core.x, core.y, 46);
-    gl.addColorStop(0, `rgba(255,153,51,${.16 + .2 * v})`); gl.addColorStop(1, 'rgba(255,153,51,0)');
-    ctx.globalAlpha = 1; ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(core.x, core.y, 46, 0, 6.2832); ctx.fill();
-    dot(core.x, core.y, 17, '#171b19', 1);
-    ctx.lineWidth = 3; ctx.lineCap = 'round';
-    ['#ff9933', '#f5f4ef', '#4cc764'].forEach((c, i) => { const a0 = -Math.PI / 2 + i * 2.0944 + .08, a1 = a0 + (2.0944 - .16) * ease(v * 3 - i);
-      if (a1 > a0 + .01) { ctx.globalAlpha = 1; ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(core.x, core.y, 22, a0, a1); ctx.stroke(); } });
-    if (v >= 1) tick(core.x, core.y, 6, '#4cc764');
-    const verified = v >= 1;
-    if (coreEl._v !== verified) { coreEl._v = verified; coreEl.classList.toggle('is-on', verified); coreEl.querySelector('em').textContent = verified ? 'Verified once' : 'Verifying'; }
-    // streams: only the kinds each place asked for
-    places.forEach((p, i) => {
-      const ask = ASK[i]; let arrived = T >= S1;
-      for (let e = S0 + i * .12, n = 0; e < S1; e += GAP, n++) {
-        const t = (T - e) / DUR; if (t > 1) { arrived = true; continue; } if (t < 0) break;
-        const k = ask[n % ask.length], q = bez(p, ease(t)), q2 = bez(p, ease(Math.max(0, t - .06)));
-        ctx.globalAlpha = .4; ctx.strokeStyle = COL[k]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(q2.x, q2.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-        dot(q.x, q.y, 2.6, COL[k], 1);
-      }
-      dot(p.x, p.y, 10, arrived ? '#4cc764' : '#2a2f2c', 1);
-      if (arrived) tick(p.x, p.y, 4.5, '#0f1211');
-      const el = placeEls[i]; if (el._on !== arrived) { el._on = arrived; el.classList.toggle('is-on', arrived); }
-    });
-    ctx.globalAlpha = 1;
-  };
-  const CYCLE = 9;
-  let start = performance.now(), at = 0, paused = false, visible = false, raf = 0;
-  const frame = now => { raf = 0; if (paused || !visible || document.hidden) return; at = ((now - start) / 1000) % CYCLE; draw(at); raf = requestAnimationFrame(frame); };
-  const run = () => { if (!raf && !paused && visible && !document.hidden) { start = performance.now() - at * 1000; raf = requestAnimationFrame(frame); } };
-  layout(); draw(reduce ? 8.5 : 0);
-  new ResizeObserver(() => { layout(); draw(reduce ? 8.5 : at); }).observe(stage);
-  if (reduce) { btn.hidden = true; return; }
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(stage);
-  document.addEventListener('visibilitychange', run);
-  const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4v8M10.5 4v8"/></svg>', PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="currentColor" stroke="none"/></svg>';
-  btn.addEventListener('click', () => { paused = !paused; btn.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation'); btn.innerHTML = paused ? PLAY : PAUSE; run(); });
-})();
-</script>
-<script>
-/* standard: three small generative scenes on canvas (no library), each a loop under 10 s.
-   flow:  two lanes; paper forms make arrivals queue at the desk, ChqIn lets them through without stopping
-   gate:  arrivals come from every side; approved ones pass the ring and settle inside, the rest bounce off
-   veil:  twelve details stay in a person's box; only the three a place asked for travel out to it
-   Stateless: every frame is a function of the cycle time, so pause, resize and reduced motion are exact. */
-(() => {
-  const cvs = [...document.querySelectorAll('#standard canvas[data-art]')]; if (!cvs.length) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const C = { ink: '#f5f4ef', saf: '#ff9933', grn: '#4cc764', dim: '#5d6460', line: 'rgba(245,244,239,.14)' };
-  const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
-  const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-  const dot = (g, x, y, r, c, a = 1) => { g.globalAlpha = a; g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); };
-  const SCENES = {
-    flow: { cycle: 10, still: 7, draw(g, W, H, T) {
-      const gate = W * .58, yA = H * .36, yB = H * .7, v = W * .22, N = 18, step = .5, svc = 1.4;
-      [[yA, C.saf], [yB, C.grn]].forEach(([y, c]) => { g.globalAlpha = 1; g.strokeStyle = C.line; g.lineWidth = 1; g.setLineDash([2, 5]); g.beginPath(); g.moveTo(16, y); g.lineTo(W - 16, y); g.stroke(); g.setLineDash([]);
-        g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); g.moveTo(gate, y - 14); g.lineTo(gate, y + 14); g.stroke(); });
-      let pPrev = -1e9; const pass = [];
-      for (let i = 0; i < N; i++) { const arrive = i * step + (gate + 10) / v; pPrev = Math.max(arrive, pPrev + svc); pass.push(pPrev); }
-      const fade = T > this.cycle - .8 ? (this.cycle - T) / .8 : 1;
-      for (let i = 0; i < N; i++) {
-        const t0 = i * step; if (T < t0) break;
-        // lane A: queue at the gate until served
-        let x; if (T >= pass[i]) x = gate + v * 1.4 * (T - pass[i]);
-        else { let ahead = 0; for (let j = 0; j < i; j++) if (pass[j] > T) ahead++; x = Math.min(-10 + v * (T - t0), gate - 10 - ahead * 11); }
-        if (x < W + 10) dot(g, x, yA + (T < pass[i] ? 0 : 0), 3, T >= pass[i] ? C.saf : C.dim, fade);
-        // lane B: no stop
-        const xb = -10 + v * 1.4 * (T - t0); if (xb < W + 10) dot(g, xb, yB, 3, xb > gate ? C.grn : C.ink, fade);
-        if (Math.abs(xb - gate) < 8) dot(g, gate, yB, 9, C.grn, .18 * fade);
-      }
-    } },
-    gate: { cycle: 8, still: 2.9, draw(g, W, H, T) {
-      // one arrival every 1.6 s walks to the gate, is scanned, then let in (gate opens, green tick) or turned away (saffron cross)
-      const gx = W * .56, cy = H * .5, gap = 22, OK = [1, 1, 0, 1, 1], E = (a, b, t) => a + (b - a) * ease(t);
-      let open = 0, deny = 0;
-      for (let i = 0; i < 5; i++) {
-        const t = T - i * 1.6; if (t < 0 || t > 2.2) continue;
-        const ok = OK[i]; let x = W * .1, y = cy, a = 1, c = C.ink;
-        if (t < .7) x = E(W * .08, gx - 34, t / .7);
-        else if (t < 1.1) { x = gx - 34;
-          const k = (t - .7) / .4; g.globalAlpha = .7; g.strokeStyle = C.ink; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 12, -1.5708, -1.5708 + 6.2832 * k); g.stroke(); }
-        else { const k = (t - 1.1) / 1.1;
-          if (ok) { x = E(gx - 34, W * .9, k); c = C.grn; a = 1 - Math.max(0, (k - .7) / .3); open = Math.max(open, 1 - Math.abs(k - .25) * 2.2); }
-          else { x = E(gx - 34, W * .2, k); y = E(cy, H * .78, k); c = C.saf; a = 1 - k; deny = Math.max(deny, 1 - k * 2); } }
-        dot(g, x, y, 5, c, a);
-        if (t >= 1.1 && t < 1.9) { const s = 4, yy = y - 18; g.globalAlpha = a; g.strokeStyle = c; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath();
-          if (ok) { g.moveTo(x - s, yy); g.lineTo(x - s * .3, yy + s * .7); g.lineTo(x + s, yy - s * .6); } else { g.moveTo(x - s, yy - s); g.lineTo(x + s, yy + s); g.moveTo(x + s, yy - s); g.lineTo(x - s, yy + s); }
-          g.stroke(); }
-      }
-      // the gate: two posts and a bar that lifts for an approved arrival, flashes saffron for a refused one
-      open = Math.max(0, Math.min(1, open)); deny = Math.max(0, deny);
-      g.globalAlpha = 1; g.fillStyle = '#2a2f2c'; g.fillRect(gx - 3, cy - gap - 34, 6, 34); g.fillRect(gx - 3, cy + gap, 6, 34);
-      g.strokeStyle = deny > 0 ? C.saf : open > 0 ? C.grn : C.ink; g.globalAlpha = .9; g.lineWidth = 3; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(gx, cy - gap); g.lineTo(gx + Math.sin(open * 1.4) * 26, cy - gap + Math.cos(open * 1.4) * (gap * 2)); g.stroke();
-      if (deny > 0) dot(g, gx, cy, 26, C.saf, .12 * deny);
-      if (open > 0) dot(g, gx, cy, 26, C.grn, .1 * open);
-      g.globalAlpha = 1; g.strokeStyle = C.line; g.lineWidth = 1; g.setLineDash([2, 5]); g.beginPath(); g.moveTo(16, cy); g.lineTo(gx - 40, cy); g.moveTo(gx + 12, cy); g.lineTo(W - 16, cy); g.stroke(); g.setLineDash([]);
-    } },
-    veil: { cycle: 7, still: 4.2, draw(g, W, H, T) {
-      const bx = W * .08, by = H * .26, bw = W * .4, bh = H * .5, px = W * .66, py = H * .34, pw = W * .26, ph = H * .32;
-      g.globalAlpha = 1; g.lineWidth = 1; g.strokeStyle = C.line;
-      g.beginPath(); g.roundRect(bx, by, bw, bh, 12); g.stroke(); g.beginPath(); g.roundRect(px, py, pw, ph, 12); g.stroke();
-      const share = { 1: C.ink, 4: C.saf, 9: C.grn }, slots = [1, 4, 9];
-      const fade = T > this.cycle - .7 ? (this.cycle - T) / .7 : 1;
-      for (let i = 0; i < 12; i++) {
-        const col = i % 3, row = Math.floor(i / 3), hx = bx + bw * (.22 + col * .28) + Math.sin(T * 1.3 + i) * 1.5, hy = by + bh * (.17 + row * .22) + Math.cos(T * 1.1 + i * 2) * 1.5;
-        if (share[i]) {
-          const k = slots.indexOf(i), t = ease((T - 1.2 - k * .35) / 1.1);
-          const tx = px + pw * .5, ty = py + ph * (.25 + k * .25), mx = (hx + tx) / 2, my = Math.min(hy, ty) - 24;
-          const u = 1 - t, x = u * u * hx + 2 * u * t * mx + t * t * tx, y = u * u * hy + 2 * u * t * my + t * t * ty;
-          if (t > 0 && t < 1) { g.globalAlpha = .3 * fade; g.strokeStyle = share[i]; g.lineWidth = 1; g.beginPath(); g.moveTo(hx, hy); g.quadraticCurveTo(mx, my, x, y); g.stroke(); }
-          dot(g, x, y, 4, share[i], fade);
-          if (t <= 0) dot(g, hx, hy, 8, share[i], .15 * (.5 + .5 * Math.sin(T * 6)) * fade);
-        } else dot(g, hx, hy, 3.2, C.dim, .9);
-      }
-    } }
-  };
-  let paused = false;
-  const items = cvs.map(cv => {
-    const sc = SCENES[cv.dataset.art], g = cv.getContext('2d'), it = { cv, sc, g, W: 0, H: 0, vis: false, at: 0, start: 0, raf: 0 };
-    it.size = () => { const b = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); it.W = b.width; it.H = b.height; cv.width = Math.round(b.width * d); cv.height = Math.round(b.height * d); g.setTransform(d, 0, 0, d, 0, 0); };
-    it.paint = T => { g.clearRect(0, 0, it.W, it.H); sc.draw(g, it.W, it.H, T); g.globalAlpha = 1; };
-    it.frame = now => { it.raf = 0; if (paused || !it.vis || document.hidden) return; it.at = ((now - it.start) / 1000) % sc.cycle; it.paint(it.at); it.raf = requestAnimationFrame(it.frame); };
-    it.run = () => { if (!it.raf && !paused && it.vis && !document.hidden && !reduce) { it.start = performance.now() - it.at * 1000; it.raf = requestAnimationFrame(it.frame); } };
-    it.size(); it.paint(reduce ? sc.still : 0);
-    new ResizeObserver(() => { it.size(); it.paint(reduce ? sc.still : it.at); }).observe(cv);
-    new IntersectionObserver(([e]) => { it.vis = e.isIntersecting; it.run(); }).observe(cv);
-    return it;
-  });
-  if (reduce) return;
-  document.addEventListener('visibilitychange', () => items.forEach(i => i.run()));
-  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'std-pause'; btn.setAttribute('aria-label', 'Pause animations');
-  const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4v8M10.5 4v8"/></svg>', PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="currentColor" stroke="none"/></svg>';
-  btn.innerHTML = PAUSE; cvs[cvs.length - 1].parentElement.appendChild(btn);
-  btn.addEventListener('click', () => { paused = !paused; btn.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations'); btn.innerHTML = paused ? PLAY : PAUSE; items.forEach(i => i.run()); });
-})();
-</script>
-<script type="module" src="/assets/system.js"></script>
-<script type="module" src="/assets/motion/motion.js"></script>
-<script type="module" src="/assets/layout/layout.js"></script>
-<script type="module" src="/assets/diagrams/mount.js"></script>
-<script type="module">
-  /* places: every 2.8 s the pass arrives at the next place: the old place leaves up, the next rises in,
-     a dot runs down the wire, the status turns to Checked in, and the list row lights with it.
-     The kit's loop pauses it off screen, on the pause button and under reduced motion. */
-  const P = [['Hotels','Front desk · Room 214'],['Airports','Terminal 3 · Gate 22'],['Stadiums','North stand · Gate 4'],['Campuses','Block C · Guest lecture'],
-    ['Residences','Tower B · Visitor'],['Places of worship','Morning queue'],['Defence','Site entry · Escorted'],['Borders','Crossing point · Lane 2'],
-    ['Ports','Crew gate · Contractor'],['Immigration','Counter 6'],['Restricted zones','Zone A · Permit holder'],['Critical infrastructure','Control room · Shift B']];
-  const root = document.querySelector('#places .pp');
-  if (root) import(/* @vite-ignore */ new URL('/assets/ui/ui.js', location.href).href).then(({ loop }) => {
-    const box = root.querySelector('.pp__place-in'), st = root.querySelector('.pp__st'), stT = st.querySelector('em'), dot = root.querySelector('.pp__wire i');
-    const [n, name, sub] = ['.pp__n', '.pp__name', '.pp__sub'].map(q => box.querySelector(q));
-    const rows = [...document.querySelectorAll('#places .places-list li')];
-    const E = 'cubic-bezier(.23,1,.32,1)';
-    let k = 0;
-    const show = i => { n.textContent = String(i + 1).padStart(2, '0') + ' / 12'; name.textContent = P[i][0]; sub.textContent = P[i][1]; rows.forEach((r, j) => r.classList.toggle('is-on', j === i)); };
-    const done = on => { st.classList.toggle('is-done', on); stT.textContent = on ? 'Checked in' : 'Checking in'; };
-    loop(root, async api => {
-      await box.animate([{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-10px)', filter: 'blur(4px)' }], { duration: 200, easing: 'ease-in-out', fill: 'forwards' }).finished;
-      k = (k + 1) % P.length; show(k); done(false);
-      box.animate([{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 320, easing: E, fill: 'forwards' });
-      dot.animate([{ opacity: 0, transform: 'translateY(0)' }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .85 }, { opacity: 0, transform: 'translateY(48px)' }], { duration: 700, easing: 'cubic-bezier(.77,0,.175,1)' });
-      await api.wait(900);
-      done(true);
-      await api.wait(1700);
-    }, { still: () => { show(k); done(true); box.getAnimations().forEach(a => a.cancel()); } });
-  });
-</script>
+<script src="/gsap.min.js"></script>
+<script src="/ScrollTrigger.min.js"></script>
+<script src="/lenis.min.js"></script>
+<script src="/hero.js?v=9"></script>
+<script src="/sections.js?v=9"></script>
 </body>
 </html>
