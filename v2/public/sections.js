@@ -25,7 +25,59 @@
       start: 'top 85%', once: true,
       onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: .12 })
     });
-    gsap.from('#bh', { scrollTrigger: { trigger: '#bharat', start: 'top 75%' }, yPercent: 30, opacity: 0, filter: 'blur(16px)', letterSpacing: '.12em', duration: 1.6, ease: 'expo.out' });
+    // BHARAT: ~2000 seeded particles drift on a swirling noise field and condense into the letters as you scroll.
+    (() => {
+      const bh = $('#bh'), host = bh.parentElement, sec = $('#bharat');
+      const cv = document.createElement('canvas'); cv.className = 'bh-cv'; cv.setAttribute('aria-hidden', 'true'); host.prepend(cv);
+      const g = cv.getContext('2d'), PAD = 140;
+      let P = 0, pts = [], W = 0, H = 0, dpr = 1, raf = 0, live = false;
+      let seed = 20260; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const ease = t => 1 - Math.pow(1 - t, 3);
+      function build() {
+        const cs = getComputedStyle(bh), bw = bh.offsetWidth, bhgt = bh.offsetHeight;
+        dpr = Math.min(devicePixelRatio || 1, 2); W = bw + PAD * 2; H = bhgt + PAD * 2;
+        cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+        cv.style.left = (bh.offsetLeft - PAD) + 'px'; cv.style.top = (bh.offsetTop - PAD) + 'px';
+        // rasterise the word once; every opaque pixel on a grid becomes a particle target
+        const o = document.createElement('canvas'); o.width = bw; o.height = bhgt; const x = o.getContext('2d');
+        x.font = `800 ${cs.fontSize} Montserrat, sans-serif`; x.textBaseline = 'middle'; x.textAlign = 'left';
+        if ('letterSpacing' in x) x.letterSpacing = cs.letterSpacing;
+        const gr = x.createLinearGradient(0, 0, bw, 0);
+        [[0, '#F19625'], [.15, '#F5A847'], [.38, '#FFFFFF'], [.5, '#FFFFFF'], [.7, '#3FA866'], [1, '#208848']].forEach(([a, c]) => gr.addColorStop(a, c));
+        x.fillStyle = gr; x.fillText(bh.textContent, 0, bhgt / 2);
+        const d = x.getImageData(0, 0, bw, bhgt).data, step = bw < 360 ? 4 : Math.max(5, Math.round(bw / 150));
+        seed = 20260; pts = [];
+        for (let yy = 0; yy < bhgt; yy += step) for (let xx = 0; xx < bw; xx += step) {
+          const i = (yy * bw + xx) * 4; if (d[i + 3] < 140) continue;
+          const a = rnd() * 6.283, r = 60 + rnd() * Math.max(W, H) * .55;
+          pts.push({ tx: xx + PAD, ty: yy + PAD, sx: W / 2 + Math.cos(a) * r, sy: H / 2 + Math.sin(a) * r * .7,
+            c: `rgb(${d[i]},${d[i + 1]},${d[i + 2]})`, delay: clamp(xx / bw) * .38 + rnd() * .12, ph: rnd() * 6.283, sz: 1.6 + rnd() * 1.6 });
+        }
+      }
+      function draw(t) {
+        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+        const solid = clamp((P - .86) / .14);
+        bh.style.opacity = solid;
+        const fade = 1 - solid; if (fade <= 0) return;
+        g.globalAlpha = fade * clamp(P * 6);
+        for (const p of pts) {
+          const e = ease(clamp((P - p.delay) / (1 - .5)));            // staggered left to right
+          const sw = (1 - e) * 46;                                        // swirl radius fades as it condenses
+          const x = p.sx + (p.tx - p.sx) * e + Math.cos(t * .0013 + p.ph) * sw;
+          const y = p.sy + (p.ty - p.sy) * e + Math.sin(t * .0016 + p.ph * 1.3) * sw;
+          g.fillStyle = p.c; const s = p.sz * (.6 + .4 * e); g.fillRect(x - s / 2, y - s / 2, s, s);
+        }
+      }
+      const loop = t => { draw(t); raf = live ? requestAnimationFrame(loop) : 0; };
+      const kick = () => { if (!raf && live) raf = requestAnimationFrame(loop); };
+      const init = () => { build(); bh.style.opacity = 0; draw(0); };
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
+        init(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(init, 200); });
+        ScrollTrigger.create({ trigger: sec, start: 'top 90%', end: 'top 28%', scrub: .7, onUpdate: self => { P = self.progress; } });
+        ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top', onToggle: self => { live = self.isActive; kick(); } });
+      });
+    })();
   } else $$('.reveal').forEach(r => { r.style.opacity = 1; r.style.transform = 'none'; });
 
   /* ---------- VERIFY: wires from the card to each place ---------- */

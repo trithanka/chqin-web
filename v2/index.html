@@ -5,18 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChqIn — Simplifying arrival</title>
 <meta name="description" content="ChqIn is a reusable arrival mechanism. Verify once and arrive anywhere — each place gets only the details it asks for.">
-<meta name="theme-color" content="#06172B">
+<meta name="theme-color" content="#041225">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Outfit:wght@600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=9">
+<link rel="stylesheet" href="/styles.css?v=31">
 </head>
 <body>
 
 <header class="nav" id="nav">
   <a href="#top" class="wordmark" aria-label="ChqIn home">Chq<span class="in">In</span><sup>™</sup></a>
   <nav class="navlinks" aria-label="Sections"><a href="#how">How it works</a><a href="#places">Places</a><a href="#standard">Why ChqIn</a></nav>
-  <a class="btn sm" href="#contact">Book a demo <span class="arr">↗</span></a>
+  <a class="btn sm" href="#contact" data-try>Try ChqIn <span class="arr">↗</span></a>
 </header>
 
 <main id="top">
@@ -28,8 +31,8 @@
   <div class="copy" id="copy">
     <div class="label"><i></i>Reusable arrival mechanism<i></i></div>
     <h1 aria-label="Simplifying arrival."><span class="line" data-split>Simplifying</span><span class="line grad" data-split>arrival.</span></h1>
-    <p class="lead" id="lead">Connecting people and places across industries.</p>
-    <div class="cta" id="cta"><a class="btn" href="#contact">Book a demo <span class="arr">↗</span></a></div>
+    <p class="lead" id="lead">Connecting <b>people</b> and <b>places</b> across industries.</p>
+    <div class="cta" id="cta"><a class="btn" href="#contact" data-try>Try ChqIn <span class="arr">↗</span></a></div>
   </div>
   <div class="stage" id="stage" aria-hidden="true">
     <svg class="trail" id="trail"><defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#5CC8F5" stop-opacity=".1"/><stop offset="1" stop-color="#5CC8F5" stop-opacity=".95"/></linearGradient></defs></svg>
@@ -55,7 +58,7 @@
   <div class="wrap">
     <div class="head center reveal">
       <div class="small">Verify once. Reuse securely.</div>
-      <div class="big gradtext">Arrive seamlessly.</div>
+      <div class="big gradtext">Arrive Seamlessly.</div>
       <p class="sub">Keep control of your details. Know what you share and with whom.</p>
     </div>
     <div class="vd panel reveal" id="vd">
@@ -86,7 +89,7 @@
 <!-- ============ SETUP ============ -->
 <section class="sec" id="how">
   <div class="wrap">
-    <h2 class="h2 center reveal">Connect your place in 3 steps</h2>
+    <h2 class="h2 center reveal">Connect Your Place In 3 Steps</h2>
     <div class="steps3">
       <div class="col reveal">
         <span class="num">1</span><h3>Configure.</h3><p>Define your arrival rules and entry requirements.</p>
@@ -122,7 +125,7 @@
 <!-- ============ PLACES ============ -->
 <section class="sec deep" id="places">
   <div class="wrap">
-    <h2 class="h2 reveal">Different places. One way to arrive.</h2>
+    <h2 class="h2 reveal">Different Places. One Way To Arrive.</h2>
     <button class="pcpause" id="pcPause" type="button" aria-pressed="false">Pause</button>
     <div class="plgrid">
       <div class="plist reveal" id="plist"></div>
@@ -149,7 +152,7 @@
 <!-- ============ BENEFITS ============ -->
 <section class="sec alt" id="standard">
   <div class="wrap">
-    <h2 class="h2 reveal">A new standard for arrival.</h2>
+    <h2 class="h2 reveal">A New Standard For Arrival.</h2>
     <div class="b3">
       <div class="reveal"><div class="txt"><span class="eyebrow">Efficiency</span><h3>Shorter queues. Fewer forms.</h3><p>Your team does more with less effort.</p></div>
         <div class="viz" id="vEff"><span class="lab" style="left:28px;top:84px">PAPER FORMS</span><span class="lab" style="left:28px;top:196px;color:var(--blue-light)">WITH CHQIN</span></div></div>
@@ -167,20 +170,82 @@
   <div class="cta-wrap reveal">
     <div class="cta-p" id="ctaBox">
       <span class="laser" aria-hidden="true"></span><span class="laser blur" aria-hidden="true"></span><span class="sheen2" aria-hidden="true"></span>
-      <div class="cta-copy"><h2>Simplify arrivals at your place</h2><p>Make every arrival easier for your people and your organisation.</p><p class="cta-note">Each place sees only the details it asks for, and only what the person approves. The button opens your email app, or write to <a href="mailto:chqin.in@gmail.com">chqin.in@gmail.com</a>. We reply by email.</p></div>
+      <div class="cta-copy"><h2>Simplify Arrivals At Your Place</h2><p>Make every arrival easier for your people and your organisation.</p><p class="cta-note">Each place sees only the details it asks for, and only what the person approves. The button opens your email app, or write to <a href="mailto:chqin.in@gmail.com">chqin.in@gmail.com</a>. We reply by email.</p></div>
       <div class="cta-act">
         <div class="tiles" aria-hidden="true"><i style="width:560px;height:560px"></i><i style="width:400px;height:400px"></i><i class="core" style="width:250px;height:250px"></i></div>
-        <a class="btn" href="mailto:chqin.in@gmail.com?subject=Book%20a%20demo">Book a demo <span class="arr">↗</span></a>
+        <a class="btn" href="mailto:chqin.in@gmail.com?subject=Try%20ChqIn" data-try>Try ChqIn <span class="arr">↗</span></a>
       </div>
     </div>
   </div>
-  <div class="copyr">© 2026 ChqIn · <a href="#privacy">Privacy</a> · <a href="mailto:chqin.in@gmail.com">chqin.in@gmail.com</a></div>
+  <div class="foot">
+    <div class="fbrand">
+      <a href="#top" class="wordmark" aria-label="ChqIn home">Chq<span class="in">In</span><sup>™</sup></a>
+      <p class="tag">Simplify Arrivals</p>
+    </div>
+    <nav class="fcol" aria-label="Footer navigation">
+      <p class="fh">Explore</p>
+      <a href="#how">How it works</a>
+      <a href="#places">Places</a>
+      <a href="#standard">Why ChqIn</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <div class="fcol">
+      <p class="fh">Connect</p>
+      <a href="#contact" data-try>Try ChqIn</a>
+      <a href="mailto:chqin.in@gmail.com">chqin.in@gmail.com</a>
+    </div>
+    <div class="fcol fsocial-col">
+      <p class="fh">Follow</p>
+      <div class="fsocial">
+        <a href="https://www.instagram.com/chqin.in/" target="_blank" rel="noopener noreferrer" aria-label="ChqIn on Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61594384859010" target="_blank" rel="noopener noreferrer" aria-label="ChqIn on Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/chqin/about/?viewAsMember=true" target="_blank" rel="noopener noreferrer" aria-label="ChqIn on LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="copyr"><span>© 2026 ChqIn Pvt. Ltd. · Built in India.</span><span class="copyr-links"><a href="#privacy">Privacy</a> · <a href="mailto:chqin.in@gmail.com">chqin.in@gmail.com</a></span></div>
 </footer>
+
+<dialog class="modal" id="leadModal" aria-labelledby="mTitle">
+  <form id="leadForm" novalidate>
+    <aside class="mside" aria-hidden="false">
+      <span class="wordmark">Chq<span class="in">In</span><sup>™</sup></span>
+      <h2 id="mTitle">Let's simplify arrivals.</h2>
+      <p class="ms">One verification, reused at every place people arrive.</p>
+      <div class="mcard"><div class="mc-h"><b>Priya Iyer</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>Verified</span></div><div class="mc-s">One familiar way to arrive</div><div class="mc-r"><i>Name</i><i>Photo ID</i><i>Phone</i></div><div class="mc-l"><span>Shared with</span><b>Hotel · Front desk</b></div><div class="mc-l"><span>Home address</span><b>Not shared</b></div></div>
+      <ul class="mpts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>Set up in minutes</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>Guests choose what each place sees</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>Works at any physical entrance</li></ul>
+    </aside>
+    <div class="mmain">
+      <button type="button" class="mx" aria-label="Close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div id="mBody">
+        <h3 class="mt">Tell us about you</h3>
+        <p class="ms2">Add a mobile number or an email. Either one is enough.</p>
+        <div class="fl"><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" placeholder="Your name" required><small class="er" data-for="fName"></small></div>
+      <div class="fl"><label for="fPhone">Mobile number</label><div class="ph"><span class="cc">+91</span><input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="Your mobile number"></div><small class="er" data-for="fPhone"></small></div>
+      <div class="fl"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com"><small class="er" data-for="fEmail"></small></div>
+      <div class="fl"><label for="plIn">Place</label>
+        <div class="cb" id="cb"><svg class="sr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="plIn" role="combobox" aria-expanded="false" aria-controls="plList" aria-autocomplete="list" placeholder="Search for your place" autocomplete="off"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><ul id="plList" role="listbox" hidden></ul></div>
+        <small class="er" data-for="plIn"></small>
+        <button type="button" class="lnk" id="cant">Can't find your place?</button>
+      </div>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><button class="btn mbtn" type="submit">Let's begin <span class="arr">→</span></button>
+        <p class="mf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>We use these details only to get back to you.</p>
+      </div>
+    </div>
+  </form>
+</dialog>
 
 <script src="/gsap.min.js"></script>
 <script src="/ScrollTrigger.min.js"></script>
 <script src="/lenis.min.js"></script>
-<script src="/hero.js?v=9"></script>
-<script src="/sections.js?v=9"></script>
+<script src="/hero.js?v=14"></script>
+<script src="/sections.js?v=14"></script>
+<script src="/modal.js?v=17"></script>
 </body>
 </html>

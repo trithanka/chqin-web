@@ -24,16 +24,25 @@
     p.paths = p.asks.map(() => { const pa = document.createElementNS('http://www.w3.org/2000/svg','path'); svg.appendChild(pa); return pa; });
     const s = document.createElement('span'); s.textContent = p.n; dock.appendChild(s); p.dk = s;
   });
+  const cardTop_ = card.querySelector('.top'), cardWho_ = card.querySelector('.who'), cardFields_ = card.querySelector('.fields');
   const fieldEl = k => card.querySelector(`.fd[data-k="${k}"]`);
 
-  document.querySelectorAll('[data-split]').forEach(l => { l.innerHTML = [...l.textContent].map(c => `<span class="ch">${c}</span>`).join(''); });
+  document.querySelectorAll('[data-split]').forEach(l => { l.innerHTML = [...l.textContent].map(c => `<span class="ch" data-c="${c}">${c}</span>`).join(''); });
 
   const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
   const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
   const lerp = (a,b,t) => a + (b-a)*t;
   const S = { p:0, intro:0, mx:0, my:0 };
+  // iOS Safari: 100vh is the tall viewport (toolbars hidden) while innerHeight is the visible one, and both change as the toolbar moves.
+  // Lock one height (--vh) and only change it on a real resize (rotation / width change), never on toolbar jitter.
   let W = innerWidth, H = innerHeight;
-  addEventListener('resize', () => { W = innerWidth; H = innerHeight; render(); });
+  const setVh = () => document.documentElement.style.setProperty('--vh', H / 100 + 'px');
+  setVh();
+  addEventListener('resize', () => { if (innerWidth !== W || Math.abs(innerHeight - H) > 160) { W = innerWidth; H = innerHeight; setVh(); render(); } });
+  // header: absent on load, then eases in over ~180px of scroll (scroll-linked, so it is as smooth as the scroll itself)
+  const navEl = $('#nav');
+  const navFade = () => { const t = clamp((scrollY - 320) / 220), e = t * t * (3 - 2 * t); navEl.style.opacity = e; navEl.style.translate = `0 ${(1 - e) * -14}px`; navEl.style.visibility = e <= 0 ? 'hidden' : 'visible'; };
+  addEventListener('scroll', navFade, { passive: true }); navFade();
   document.fonts && document.fonts.ready.then(() => render());
   const rel = el => { const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x:r.left - s.left, y:r.top - s.top, w:r.width, h:r.height }; };
   const list = a => a.length < 2 ? a.join('') : a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
@@ -46,16 +55,19 @@
     const k = Math.min(N-1, Math.floor(s)), u = s >= N ? 1 : s - Math.floor(s), done = p >= .95, live = s > 0 && !done;
 
     copy.style.transform = `translateY(${-q*H*.3}px) scale(${1 - q*.1})`;
-    copy.style.opacity = 1 - q*1.2;
-    copy.style.filter = `blur(${q*8}px)`;
+    const co = Math.max(0, 1 - q*1.2);
+    copy.style.opacity = co; copy.style.visibility = co <= 0 ? 'hidden' : 'visible';   // iOS Safari can ignore opacity on 3D-transformed trees: hide outright too
     $('#hint').style.opacity = clamp(1 - q*5) * I;
 
     // keep the card clear of the button: start below the CTA however tall the screen is
     const cta = document.getElementById('cta'), ctaBottom = copy.offsetTop + cta.offsetTop + cta.offsetHeight;
     const startTop = Math.max(H*.63, ctaBottom + 44 - 236*.1);   // card is drawn at 80% scale at the start
     const cardTop = lerp(startTop, H*(mob ? .15 : .16), q);
-    card.style.transform = `translateY(${cardTop + (1-I)*120}px) rotateX(${lerp(30,0,q) + (1-I)*40 - S.my*10}deg) rotateY(${S.mx*16}deg) scale(${lerp(.8,1,q)*(.85+.15*I)})`;
-    card.style.opacity = I;
+    card.style.transform = `translateY(${cardTop + (1-I)*120}px) rotateX(${lerp(30,0,q) + (1-I)*40 - S.my*16}deg) rotateY(${S.mx*24}deg) scale(${lerp(.8,1,q)*(.85+.15*I)})`;
+    // inner layers drift against the tilt at different rates: reads as depth inside the card
+    cardTop_.style.transform = `translate(${-S.mx*7}px,${-S.my*5}px)`; cardWho_.style.transform = `translate(${-S.mx*12}px,${-S.my*8}px)`; cardFields_.style.transform = `translate(${-S.mx*18}px,${-S.my*12}px)`;
+    if (cardTop + 236*lerp(.8,1,q) > H - 36) $('#hint').style.opacity = 0;   // never let the scroll hint sit on the card on short screens
+    card.style.opacity = mob ? I * clamp((p - .008) / .05) : I;   // phones: the card is not there on load, it fades in after a short scroll
     card.style.setProperty('--ang', `${p*900 + I*120}deg`);
 
     // ring: during each step the first 28% rotates the next place to the front
@@ -110,6 +122,7 @@
     const capEl = $('#caption'); if (capEl.innerHTML !== cap) capEl.innerHTML = cap;
     capEl.style.opacity = s > 0 ? q : 0; dock.style.opacity = q * I;
     $('#prog').style.transform = `scaleX(${p})`;
+    document.documentElement.classList.toggle('scrolled', p > .004);
     $('#atmos').style.transform = `translateY(${-p*140}px) rotate(${p*24}deg)`;
   }
 
@@ -130,6 +143,7 @@
     .from('#cta', { y:24, opacity:0, scale:.94, duration:1.3 }, '-=1.1')
     .to(S, { intro:1, duration:2.4, onUpdate:render }, '-=1.5');
 
+  ScrollTrigger.config({ ignoreMobileResize: true });
   ScrollTrigger.create({ trigger:hero, start:'top top', end:'+=520%', pin:true, scrub:1.1, onUpdate: st => { S.p = st.progress; render(); } });
   ScrollTrigger.create({ start:10, end:'max', onToggle: st => $('#nav').classList.toggle('solid', st.isActive) });
 
@@ -137,10 +151,9 @@
   if (matchMedia('(pointer:fine)').matches){
     addEventListener('pointermove', e => {
       const x = e.clientX / W - .5, y = e.clientY / H - .5;
-      gsap.to(S, { mx:x, my:y, duration:1.2, ease:'power3.out', overwrite:'auto', onUpdate:render });
-      card.style.setProperty('--mx', `${(x+.5)*100}%`); card.style.setProperty('--my', `${(y+.5)*100}%`);
-      gsap.to('.a1', { x:x*90, y:y*60, duration:2, ease:'power2.out', overwrite:'auto' });
-      gsap.to('.a2', { x:-x*60, y:-y*40, duration:2.4, ease:'power2.out', overwrite:'auto' });
+      if (S.p > .02) return;   // pointer effects only on the opening view: no per-move scene renders mid-scroll
+      gsap.to('h1', { rotationY:x*9, rotationX:-y*6, duration:1.1, ease:'power3.out', overwrite:'auto' });
+      gsap.to(S, { mx:x, my:y, duration:1.2, ease:'power3.out', overwrite:'auto', onUpdate:() => { if (S.p <= .02) render(); } });
     });
   }
   render();
