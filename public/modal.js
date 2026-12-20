@@ -73,7 +73,7 @@
       location.href = `mailto:chqin.in@gmail.com?subject=${sub}&body=${msg}`;
     }
     btn.disabled = false; btn.innerHTML = label;
-    const done = document.createElement('div'); done.className = 'done'; done.id = 'mDone'; done.setAttribute('role', 'status');
+    const done = document.createElement('div'); done.className = 'mdone'; done.id = 'mDone'; done.setAttribute('role', 'status');
     done.innerHTML = `<span class="tick"><svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle class="tc" cx="26" cy="26" r="22"/><path class="tp" d="M15 27l8 8 14-16"/></svg></span><h2></h2><p class="ms">${sent ? 'We will contact you within 24 hours.' : 'Your email app should open with your details ready to send. If it does not, write to <a href="mailto:chqin.in@gmail.com">chqin.in@gmail.com</a>.'}</p>${sent ? '<span class="bar"><i></i></span>' : ''}<button type="button" class="btn mbtn" data-close>Done</button>`;
     done.querySelector('h2').textContent = `Thank you, ${name.split(' ')[0]}.`;   // textContent: no HTML injection from user input
     body.hidden = true; $('.mmain').appendChild(done);

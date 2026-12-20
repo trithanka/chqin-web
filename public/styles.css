@@ -430,11 +430,11 @@ h1 .grad .ch::after{background:linear-gradient(180deg,#A6ECFF 0%,#5CC8F5 40%,#3B
 .fl.bad input,.fl.bad .cc{border-color:#FF9A9A}
 .mbtn{width:100%;justify-content:space-between;margin-top:18px;height:56px;padding:0 8px 0 26px;font-size:16px;border:0;cursor:pointer;font-family:inherit}
 .mf{text-align:center;color:#8EA1BD;font-size:13px;margin-top:14px}
-.done{text-align:center;padding:30px 0 6px}
-.done svg{width:54px;height:54px;padding:13px;border-radius:50%;background:rgba(52,194,111,.14);color:#7BE3A6}
-.done h2{margin-top:18px}
-.done .ms{max-width:34ch;margin-left:auto;margin-right:auto}
-.done a{text-decoration:underline;text-underline-offset:3px;color:#DCE9FF}
+.mdone{text-align:center;padding:30px 0 6px}
+.mdone svg{width:54px;height:54px;padding:13px;border-radius:50%;background:rgba(52,194,111,.14);color:#7BE3A6}
+.mdone h2{margin-top:18px}
+.mdone .ms{max-width:34ch;margin-left:auto;margin-right:auto}
+.mdone a{text-decoration:underline;text-underline-offset:3px;color:#DCE9FF}
 @media (prefers-reduced-motion:reduce){.modal[open]{animation:none}}
 /* lead modal v2: one radius scale (12px fields, 14px button group), quieter surface, clear hierarchy */
 .modal{width:min(460px,calc(100vw - 28px));border-radius:22px;background:linear-gradient(180deg,#0F2A4F,#0B2142);border-color:rgba(143,176,234,.2)}
@@ -556,21 +556,21 @@ h1,.bharat{transform-style:flat}
 .hp{position:absolute!important;left:-9999px;width:1px!important;height:1px!important;opacity:0}
 
 /* success: ring draws, tick draws, message, then the popup closes itself after a short countdown */
-.done{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;padding:40px 0 10px}
-.done .tick{width:84px;height:84px;color:#7BE3A6;display:grid;place-items:center;border-radius:50%;background:rgba(52,194,111,.1);animation:pop .5s cubic-bezier(.23,1,.32,1) both}
-.done .tick svg{width:62px;height:62px;overflow:visible;padding:0;background:none;border-radius:0}
-.done .tc{stroke-dasharray:140;stroke-dashoffset:140;animation:draw .7s .1s cubic-bezier(.65,0,.35,1) forwards}
-.done .tp{stroke-dasharray:44;stroke-dashoffset:44;animation:draw .4s .65s cubic-bezier(.65,0,.35,1) forwards}
-.done h2{margin-top:24px;animation:rise .45s .8s cubic-bezier(.23,1,.32,1) both}
-.done .ms{margin-top:10px;font-size:16px;color:#C9DAF5;animation:rise .45s .92s cubic-bezier(.23,1,.32,1) both}
-.done .bar{display:block;width:120px;height:3px;border-radius:3px;background:rgba(143,176,234,.18);margin-top:26px;overflow:hidden}
-.done .bar i{display:block;height:100%;background:linear-gradient(90deg,#F19625,#fff,#3FA866);transform-origin:left;animation:fill 3.8s .1s linear forwards}
-.done .mbtn{margin-top:22px;width:auto;min-width:170px;justify-content:center;padding:0 28px;animation:rise .45s 1.05s cubic-bezier(.23,1,.32,1) both}
+.mdone{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;padding:40px 0 10px}
+.mdone .tick{width:84px;height:84px;color:#7BE3A6;display:grid;place-items:center;border-radius:50%;background:rgba(52,194,111,.1);animation:pop .5s cubic-bezier(.23,1,.32,1) both}
+.mdone .tick svg{width:62px;height:62px;overflow:visible;padding:0;background:none;border-radius:0}
+.mdone .tc{stroke-dasharray:140;stroke-dashoffset:140;animation:draw .7s .1s cubic-bezier(.65,0,.35,1) forwards}
+.mdone .tp{stroke-dasharray:44;stroke-dashoffset:44;animation:draw .4s .65s cubic-bezier(.65,0,.35,1) forwards}
+.mdone h2{margin-top:24px;animation:rise .45s .8s cubic-bezier(.23,1,.32,1) both}
+.mdone .ms{margin-top:10px;font-size:16px;color:#C9DAF5;animation:rise .45s .92s cubic-bezier(.23,1,.32,1) both}
+.mdone .bar{display:block;width:120px;height:3px;border-radius:3px;background:rgba(143,176,234,.18);margin-top:26px;overflow:hidden}
+.mdone .bar i{display:block;height:100%;background:linear-gradient(90deg,#F19625,#fff,#3FA866);transform-origin:left;animation:fill 3.8s .1s linear forwards}
+.mdone .mbtn{margin-top:22px;width:auto;min-width:170px;justify-content:center;padding:0 28px;animation:rise .45s 1.05s cubic-bezier(.23,1,.32,1) both}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{from{transform:scale(.8);opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .modal.out{opacity:0;transform:translateY(10px) scale(.985);transition:opacity .2s ease-out,transform .2s ease-out}
 .modal.out::backdrop{opacity:0;transition:opacity .2s}
-@media (prefers-reduced-motion:reduce){.done *{animation-duration:.01s!important;animation-delay:0s!important}.modal.out{transition:opacity .15s}}
+@media (prefers-reduced-motion:reduce){.mdone *{animation-duration:.01s!important;animation-delay:0s!important}.modal.out{transition:opacity .15s}}
 #mBody[hidden]{display:none}
