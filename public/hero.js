@@ -127,7 +127,8 @@
   }
 
   if (reduce){
-    S.intro = 1; S.p = 1; render(); copy.style.cssText = 'opacity:1;transform:none;filter:none;top:6vh';
+    S.intro = 1; S.p = 0; render();
+    $('#hint').style.display = 'none';
     return;
   }
 
