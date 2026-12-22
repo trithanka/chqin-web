@@ -1,6 +1,10 @@
 (() => {
+  // Always open at the first screen: Safari restores an old scroll position (or bfcache state), which landed visitors at the end of the hero.
+  try { history.scrollRestoration = 'manual'; } catch (_) {}
+  scrollTo(0, 0);
+  addEventListener('pageshow', e => { if (e.persisted) scrollTo(0, 0); });
   gsap.registerPlugin(ScrollTrigger);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false;
   const $ = s => document.querySelector(s);
   const hero = $('#hero'), stage = $('#stage'), card = $('#card'), copy = $('#copy');
 
@@ -145,7 +149,7 @@
     .to(S, { intro:1, duration:2.4, onUpdate:render }, '-=1.5');
 
   ScrollTrigger.config({ ignoreMobileResize: true });
-  ScrollTrigger.create({ trigger:hero, start:'top top', end:'+=520%', pin:true, scrub:1.1, onUpdate: st => { S.p = st.progress; render(); } });
+  ScrollTrigger.create({ trigger:hero, start:'top top', end:'+=520%', pin:true, scrub:1.1, onUpdate: st => { S.p = scrollY < 4 ? 0 : st.progress; render(); } });
   ScrollTrigger.create({ start:10, end:'max', onToggle: st => $('#nav').classList.toggle('solid', st.isActive) });
 
   // pointer: card tilt, sheen, atmosphere drift
